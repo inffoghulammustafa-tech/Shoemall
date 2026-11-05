@@ -15,6 +15,7 @@ import { CartDrawer } from './components/CartDrawer';
 import { WishlistDrawer } from './components/WishlistDrawer';
 import { CheckoutModal } from './components/CheckoutModal';
 import { Footer } from './components/Footer';
+import { FloatingActionButtons } from './components/FloatingActionButtons';
 
 export const App: React.FC = () => {
   const [currency, setCurrency] = useState<Currency>('USD');
@@ -131,11 +132,11 @@ export const App: React.FC = () => {
   const totalCartCount = cart.reduce((sum, item) => sum + item.qty, 0);
 
   return (
-    <div className="relative min-h-screen bg-[#fed828] text-black font-bold flex flex-col selection:bg-red-600 selection:text-white">
+    <div className="nike-bg-theme relative min-h-screen text-black font-bold flex flex-col selection:bg-red-600 selection:text-white">
       {/* Background Particle Canvas */}
       <ParticleCanvas />
 
-      {/* Navigation Header with Yellow Background and Red/Green controls */}
+      {/* Navigation Header */}
       <Navbar
         currency={currency}
         onCurrencyChange={setCurrency}
@@ -150,7 +151,7 @@ export const App: React.FC = () => {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1">
+      <main className="flex-1 relative z-10">
         {currentPage === 'all' && (
           /* Main Parent Page (All Shoes Hub) */
           <>
@@ -215,6 +216,9 @@ export const App: React.FC = () => {
       {/* Footer */}
       <Footer onNavigatePage={handleNavigatePage} />
 
+      {/* Floating Action Buttons: Scroll to Top (Arrow) & WhatsApp Button */}
+      <FloatingActionButtons />
+
       {/* Quick View Product Modal */}
       <ProductModal
         product={quickViewProduct}
@@ -264,13 +268,13 @@ export const App: React.FC = () => {
         onOrderComplete={handleOrderComplete}
       />
 
-      {/* Floating Toast Notification in Bold Red or Green */}
+      {/* Floating Toast Notification */}
       {toast && (
         <div
-          className={`fixed bottom-6 right-6 z-50 px-4 py-3 rounded-2xl border-2 text-xs font-black shadow-2xl flex items-center space-x-2 animate-in slide-in-from-bottom duration-200 ${
+          className={`fixed bottom-24 right-6 z-50 px-4 py-3 rounded-full text-xs font-black shadow-2xl flex items-center space-x-2 animate-in slide-in-from-bottom duration-200 ${
             toast.type === 'crimson'
-              ? 'bg-red-600 border-black text-white shadow-box-red'
-              : 'bg-emerald-600 border-black text-white shadow-box-green'
+              ? 'bg-red-600 text-white shadow-lg'
+              : 'bg-emerald-600 text-white shadow-lg'
           }`}
         >
           <span>👟</span>

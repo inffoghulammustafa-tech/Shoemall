@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, Sparkles, Filter, ArrowUpDown, Eye, Image as ImageIcon, Trophy, Check, X, ZoomIn, Maximize2 } from 'lucide-react';
+import { ArrowLeft, ArrowUpDown, Image as ImageIcon, Trophy, Check, X, ZoomIn, Maximize2 } from 'lucide-react';
 import { Product, Currency, PageType, SortOption } from '../types';
 import { ProductCard } from './ProductCard';
 
@@ -39,9 +39,7 @@ export const ChildPageSection: React.FC<ChildPageSectionProps> = ({
   const config = {
     women: {
       title: "WOMEN'S FOOTWEAR COLLECTION",
-      badge: "Child Page · Image 2 Catalog",
-      themeColor: "emerald",
-      borderClass: "border-4 border-emerald-600",
+      badge: "Department · Image 2",
       refImage: "/assets/aistudio/image_e54a1432.png",
       imgLabel: "Catalog Moodboard (Image 2)",
       desc: "Comprehensive selection of women's shoes: sparkling crystal block heels, soft-girl butterfly sneakers, pointed nude stilettos, luxury wedding bow pumps, ankle boots, and platform walking shoes.",
@@ -49,9 +47,7 @@ export const ChildPageSection: React.FC<ChildPageSectionProps> = ({
     },
     men: {
       title: "MEN'S FOOTWEAR COLLECTION",
-      badge: "Child Page · Image 1 Catalog",
-      themeColor: "red",
-      borderClass: "border-4 border-red-600",
+      badge: "Department · Image 1",
       refImage: "/assets/aistudio/image_20ca7173.png",
       imgLabel: "Catalog Moodboard (Image 1)",
       desc: "Men's footwear range: trend casual sneakers, shock-absorbing blade athletes, Bruno Marc dress oxfords, high-shine patent formal derby, Chelsea leather boots, and slip-on loafers.",
@@ -59,9 +55,7 @@ export const ChildPageSection: React.FC<ChildPageSectionProps> = ({
     },
     boys: {
       title: "BOYS' & KIDS' FOOTWEAR COLLECTION",
-      badge: "Child Page · Image 3 Catalog",
-      themeColor: "emerald",
-      borderClass: "border-4 border-emerald-600",
+      badge: "Department · Image 3",
       refImage: "/assets/aistudio/image_e7c52663.png",
       imgLabel: "Catalog Moodboard (Image 3)",
       desc: "Boys' and kids' shoes: toddler chunky velcro kicks, USB rechargeable 7-color LED fire sneakers, Transformers mecha yellow runners, waterproof summer sport sandals, school court shoes, and soccer cleats.",
@@ -69,13 +63,11 @@ export const ChildPageSection: React.FC<ChildPageSectionProps> = ({
     },
     sports: {
       title: "SPORTS FOOTWEAR & PERFORMANCE CLEATS",
-      badge: "Child Page · Image 4 Catalog",
-      themeColor: "red",
-      borderClass: "border-4 border-red-600",
+      badge: "Department · Sports & Football",
       refImage: "/assets/aistudio/image_273aa442.png",
-      imgLabel: "Catalog Moodboard (Image 4)",
-      desc: "Sports footwear: Asics Gel & Gunn & Moore cricket spike shoes, DSC cricket turf rubber studs, cyber neon speed football cleats, Predator curved studs, FSD lime turf, and metallic indoor futsal shoes.",
-      subcategories: ['All Sports', 'Cricket Spikes', 'Cricket Rubber Studs', 'Football Cleats', 'Turf Football', 'Turf Trainers', 'Futsal & Court'],
+      imgLabel: "Catalog Moodboard (Sports & Performance)",
+      desc: "Championship athletic collection: Nike & Adidas F50 football cleats, Messi Ballon d'Or gold trophy boots, Asics & NB cricket spikes, SG cricket rubber studs, kinetic blade runners, street high-tops, inline speed roller skates, and athlete gear bags.",
+      subcategories: ['All Sports', 'Football Cleats', 'Cricket Spikes', 'Cricket Rubber Studs', 'Blade Athletics', 'Basketball High-Tops', 'Roller Skates', 'Sports Gear', 'Turf Trainers'],
     },
   }[pageType];
 
@@ -84,7 +76,7 @@ export const ChildPageSection: React.FC<ChildPageSectionProps> = ({
     if (pageType === 'women') return p.gender === 'women';
     if (pageType === 'men') return p.gender === 'men';
     if (pageType === 'boys') return p.gender === 'boys';
-    if (pageType === 'sports') return p.category === 'sports' || p.fromImage === 4;
+    if (pageType === 'sports') return p.category === 'sports' || p.fromImage === 4 || p.fromImage === 5 || p.fromImage === 6;
     return true;
   });
 
@@ -119,7 +111,7 @@ export const ChildPageSection: React.FC<ChildPageSectionProps> = ({
     <div className="pt-24 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       {/* Breadcrumb Navigation Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b-2 border-black text-xs font-black text-black">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-black/15 text-xs font-black text-black">
         <div className="flex items-center space-x-2">
           <button
             onClick={onBackToAll}
@@ -129,42 +121,42 @@ export const ChildPageSection: React.FC<ChildPageSectionProps> = ({
             <span>All Shoes Hub</span>
           </button>
           <span>/</span>
-          <span className="text-black">Child Pages</span>
+          <span className="text-black/60">Departments</span>
           <span>/</span>
           <span className="text-red-600 font-black uppercase tracking-wider">{config.title}</span>
         </div>
 
-        {/* Quick Child Page Switcher Buttons in Red and Green */}
-        <div className="flex items-center gap-1.5 p-1 bg-white rounded-xl border-2 border-black text-xs font-black shadow-md">
-          <span className="text-black px-2">Switch Page:</span>
+        {/* Quick Department Switcher Pills */}
+        <div className="flex items-center gap-1.5 p-1 bg-black/10 rounded-full text-xs font-black">
+          <span className="text-black/70 px-2">Switch:</span>
           <button
             onClick={() => onNavigatePage('women')}
-            className={`px-2.5 py-1 rounded-lg transition-all ${
-              pageType === 'women' ? 'bg-emerald-600 text-white' : 'text-black hover:text-emerald-700'
+            className={`px-3 py-1 rounded-full transition-all ${
+              pageType === 'women' ? 'bg-emerald-600 text-white shadow' : 'text-black hover:text-emerald-800'
             }`}
           >
             Women
           </button>
           <button
             onClick={() => onNavigatePage('men')}
-            className={`px-2.5 py-1 rounded-lg transition-all ${
-              pageType === 'men' ? 'bg-red-600 text-white' : 'text-black hover:text-red-600'
+            className={`px-3 py-1 rounded-full transition-all ${
+              pageType === 'men' ? 'bg-red-600 text-white shadow' : 'text-black hover:text-red-600'
             }`}
           >
             Men
           </button>
           <button
             onClick={() => onNavigatePage('boys')}
-            className={`px-2.5 py-1 rounded-lg transition-all ${
-              pageType === 'boys' ? 'bg-emerald-600 text-white' : 'text-black hover:text-emerald-700'
+            className={`px-3 py-1 rounded-full transition-all ${
+              pageType === 'boys' ? 'bg-emerald-600 text-white shadow' : 'text-black hover:text-emerald-800'
             }`}
           >
             Boys
           </button>
           <button
             onClick={() => onNavigatePage('sports')}
-            className={`px-2.5 py-1 rounded-lg transition-all ${
-              pageType === 'sports' ? 'bg-red-600 text-white' : 'text-black hover:text-red-600'
+            className={`px-3 py-1 rounded-full transition-all ${
+              pageType === 'sports' ? 'bg-red-600 text-white shadow' : 'text-black hover:text-red-600'
             }`}
           >
             Sports
@@ -172,11 +164,11 @@ export const ChildPageSection: React.FC<ChildPageSectionProps> = ({
         </div>
       </div>
 
-      {/* Hero Child Page Header Banner Box */}
-      <div className={`rounded-3xl p-6 sm:p-10 ${config.borderClass} bg-white relative overflow-hidden mb-10 shadow-2xl`}>
+      {/* Hero Child Page Header (Frameless, clean floating backdrop) */}
+      <div className="rounded-3xl p-6 sm:p-10 bg-white/90 backdrop-blur-md relative overflow-hidden mb-10 shadow-xl">
         <div className="relative z-10 max-w-3xl space-y-3">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-black text-xs font-black text-white">
-            <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
+            <span className="w-2 h-2 rounded-full bg-yellow-400" />
             <span>{config.badge}</span>
           </div>
 
@@ -184,52 +176,50 @@ export const ChildPageSection: React.FC<ChildPageSectionProps> = ({
             {config.title}
           </h1>
 
-          <p className="text-black text-sm sm:text-base leading-relaxed max-w-2xl font-bold">
+          <p className="text-black/85 text-sm sm:text-base leading-relaxed max-w-2xl font-bold">
             {config.desc}
           </p>
 
-          {/* Action to Toggle User Uploaded Catalog Moodboard Image */}
           <div className="pt-2 flex flex-wrap items-center gap-3">
             <button
               onClick={() => setShowMoodboard(!showMoodboard)}
-              className="px-4 py-2 rounded-xl text-xs font-black border-2 border-black bg-yellow-100 text-black hover:bg-yellow-200 transition-all flex items-center space-x-2 shadow-md"
+              className="px-4 py-2 rounded-full text-xs font-black bg-yellow-400 hover:bg-yellow-300 text-black transition-all flex items-center space-x-2 shadow-md"
             >
               <ImageIcon className="w-4 h-4 text-red-600" />
-              <span>{showMoodboard ? 'Hide Uploaded Reference Image' : 'View Uploaded Catalog Moodboard'}</span>
+              <span>{showMoodboard ? 'Hide Uploaded Reference' : 'View Uploaded Catalog Reference'}</span>
             </button>
             <span className="text-xs font-mono font-black text-black">
-              Showing <strong className="text-red-600">{pageProducts.length}</strong> styles in this child section
+              Showing <strong className="text-red-600">{pageProducts.length}</strong> realistic styles
             </span>
           </div>
         </div>
 
-        {/* Uploaded Reference Image Moodboard Expandable Preview */}
+        {/* Moodboard preview */}
         {showMoodboard && (
-          <div className="mt-6 pt-6 border-t-2 border-gray-200 animate-in fade-in duration-300">
+          <div className="mt-6 pt-6 border-t border-black/15 animate-in fade-in duration-300">
             <div className="flex items-center justify-between mb-3 text-xs font-black text-black flex-wrap gap-2">
               <span className="flex items-center gap-2">
                 <Check className="w-4 h-4 text-emerald-700" />
-                <span>Reference Attachment: {config.imgLabel}</span>
+                <span>Reference Sheet: {config.imgLabel}</span>
               </span>
               <button
                 onClick={() => setIsMoodboardZoomed(true)}
-                className="px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white border border-red-800 text-xs font-black flex items-center gap-1.5 transition-all ml-auto shadow-md"
+                className="px-4 py-1.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-black flex items-center gap-1.5 transition-all ml-auto shadow-md"
               >
                 <Maximize2 className="w-3.5 h-3.5" />
-                <span>Inspect Full Screen (100% Resolution)</span>
+                <span>Inspect Full Screen</span>
               </button>
             </div>
             <div 
               onClick={() => setIsMoodboardZoomed(true)}
-              className="bg-yellow-50 p-3 rounded-2xl border-2 border-black max-h-96 overflow-y-auto cursor-zoom-in group relative"
-              title="Click to view Full Screen"
+              className="bg-yellow-50 p-3 rounded-2xl border border-black/15 max-h-96 overflow-y-auto cursor-zoom-in group relative"
             >
               <img
                 src={config.refImage}
                 alt={config.imgLabel}
                 className="w-full object-contain rounded-xl group-hover:opacity-95 transition-opacity"
               />
-              <div className="absolute top-4 right-4 px-3 py-1 bg-black text-white rounded-lg text-xs font-black border border-white flex items-center gap-1 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="absolute top-4 right-4 px-3 py-1 bg-black text-white rounded-full text-xs font-black flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                 <ZoomIn className="w-3.5 h-3.5 text-yellow-300" />
                 <span>Click to Expand</span>
               </div>
@@ -238,11 +228,11 @@ export const ChildPageSection: React.FC<ChildPageSectionProps> = ({
         )}
       </div>
 
-      {/* Subcategory Filter Tabs & Controls in Red and Green */}
-      <div className="bg-white rounded-2xl p-4 border-4 border-black shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-8">
+      {/* Subcategory Filter Tabs & Controls (Clean rounded pills) */}
+      <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-8 pb-4 border-b border-black/15">
         
         {/* Subcategories */}
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-2">
           {config.subcategories.map((subcat) => {
             const isAll = subcat === 'All Models' || subcat === 'All Sports';
             const isActive = isAll ? selectedSubcat === 'all' : selectedSubcat === subcat;
@@ -250,10 +240,10 @@ export const ChildPageSection: React.FC<ChildPageSectionProps> = ({
               <button
                 key={subcat}
                 onClick={() => setSelectedSubcat(isAll ? 'all' : subcat)}
-                className={`px-3 py-1.5 text-xs font-black rounded-xl transition-all border-2 ${
+                className={`px-4 py-1.5 text-xs font-black rounded-full transition-all ${
                   isActive
-                    ? 'bg-red-600 text-white border-black shadow-md'
-                    : 'bg-yellow-50 text-black border-black hover:bg-yellow-200'
+                    ? 'bg-red-600 text-white shadow-md'
+                    : 'bg-white/70 hover:bg-white text-black'
                 }`}
               >
                 {subcat}
@@ -268,24 +258,24 @@ export const ChildPageSection: React.FC<ChildPageSectionProps> = ({
             <select
               value={sortOption}
               onChange={(e) => setSortOption(e.target.value as SortOption)}
-              className="bg-white text-xs font-black text-black border-2 border-black rounded-xl px-3 py-2 pr-7 focus:outline-none focus:border-red-600 cursor-pointer appearance-none shadow-sm"
+              className="bg-white/90 text-xs font-black text-black rounded-full px-4 py-2 pr-8 focus:outline-none focus:ring-2 focus:ring-red-600 cursor-pointer appearance-none shadow-md border border-black/15"
             >
               <option value="featured">Sort: Featured</option>
               <option value="price-asc">Price: Low to High</option>
               <option value="price-desc">Price: High to Low</option>
               <option value="rating">Top Rated</option>
             </select>
-            <ArrowUpDown className="w-3.5 h-3.5 text-black absolute right-2.5 top-3 pointer-events-none" />
+            <ArrowUpDown className="w-3.5 h-3.5 text-black absolute right-3 top-2.5 pointer-events-none" />
           </div>
         </div>
       </div>
 
-      {/* Product Cards Grid */}
+      {/* Product Cards Grid: 3 Columns for Big Realistic View */}
       {pageProducts.length === 0 ? (
-        <div className="bg-white p-12 text-center rounded-3xl border-4 border-red-600 my-8 shadow-2xl">
-          <span className="text-5xl block mb-3">👟</span>
-          <h3 className="text-xl font-black text-black mb-2">No Shoes Found</h3>
-          <p className="text-sm font-bold text-black mb-4 max-w-sm mx-auto">
+        <div className="p-16 text-center rounded-3xl my-8">
+          <span className="text-6xl block mb-3">👟</span>
+          <h3 className="text-2xl font-black text-black mb-2">No Shoes Found</h3>
+          <p className="text-sm font-bold text-black/80 mb-6 max-w-sm mx-auto">
             Try resetting your subcategory filter or clearing your search query.
           </p>
           <button
@@ -293,13 +283,13 @@ export const ChildPageSection: React.FC<ChildPageSectionProps> = ({
               setSelectedSubcat('all');
               onClearSearch();
             }}
-            className="px-6 py-2.5 bg-emerald-600 text-white font-black text-xs rounded-xl shadow-lg border-2 border-emerald-800 hover:bg-emerald-700 transition-all"
+            className="px-6 py-2.5 bg-emerald-600 text-white font-black text-xs rounded-full shadow-lg hover:bg-emerald-700 transition-all"
           >
             Reset Filters
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
           {pageProducts.map((product) => (
             <ProductCard
               key={product.id}
@@ -314,18 +304,18 @@ export const ChildPageSection: React.FC<ChildPageSectionProps> = ({
         </div>
       )}
 
-      {/* Back to All Shoes Footer Action in Bold Green */}
-      <div className="mt-16 text-center pt-8 border-t-2 border-black">
+      {/* Back to All Shoes Footer Action */}
+      <div className="mt-16 text-center pt-8 border-t border-black/15">
         <button
           onClick={onBackToAll}
-          className="px-8 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm border-2 border-emerald-900 transition-all inline-flex items-center space-x-2 shadow-xl transform hover:-translate-y-0.5"
+          className="px-8 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm transition-all inline-flex items-center space-x-2 shadow-xl transform hover:-translate-y-0.5"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Return to All Shoes (Main Hub)</span>
         </button>
       </div>
 
-      {/* Fullscreen Moodboard Inspector Modal - 100% Uncompressed Resolution */}
+      {/* Fullscreen Moodboard Inspector Modal */}
       {isMoodboardZoomed && (
         <div 
           onClick={() => setIsMoodboardZoomed(false)}
@@ -333,7 +323,7 @@ export const ChildPageSection: React.FC<ChildPageSectionProps> = ({
         >
           <button
             onClick={() => setIsMoodboardZoomed(false)}
-            className="absolute top-5 right-5 p-3 rounded-2xl bg-white text-black hover:bg-red-600 hover:text-white border-2 border-black transition-colors z-20 shadow-2xl font-black"
+            className="absolute top-5 right-5 p-3 rounded-full bg-white text-black hover:bg-red-600 hover:text-white transition-colors z-20 shadow-2xl font-black"
             aria-label="Close moodboard preview"
           >
             <X className="w-6 h-6" />
@@ -341,7 +331,7 @@ export const ChildPageSection: React.FC<ChildPageSectionProps> = ({
 
           <div className="absolute top-5 left-5 z-20 flex items-center gap-3">
             <span className="text-base sm:text-lg font-black text-white font-display">{config.title}</span>
-            <span className="text-xs font-mono font-black px-3 py-1 rounded bg-red-600 text-white border border-white">
+            <span className="text-xs font-mono font-black px-3 py-1 rounded-full bg-red-600 text-white">
               100% Full Resolution Moodboard
             </span>
           </div>

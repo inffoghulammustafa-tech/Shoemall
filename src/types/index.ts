@@ -20,7 +20,7 @@ export interface Product {
   inStock: boolean;
   colorways: string[];
   glowColor: 'cyan' | 'crimson' | 'purple' | 'gold' | 'green';
-  fromImage?: 1 | 2 | 3 | 4; // Tracks source reference: 1=Men, 2=Women, 3=Boys, 4=Sports
+  fromImage?: 1 | 2 | 3 | 4 | 5 | 6; // Tracks source reference: 1=Men, 2=Women, 3=Boys, 4=Sports, 5=Football, 6=Sports Links
   refCrop?: string; // Cropped thumbnail from original collage sheet
 }
 

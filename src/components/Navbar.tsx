@@ -166,9 +166,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   }`}
                 >
                   <span className="flex items-center gap-2">
-                    <Trophy className="w-3.5 h-3.5 text-emerald-700" /> Sports Shoes
+                    <Trophy className="w-3.5 h-3.5 text-emerald-700" /> Sports & Cleats
                   </span>
-                  <span className="text-[10px] font-mono font-bold text-emerald-700">Img 4</span>
+                  <span className="text-[10px] font-mono font-bold text-emerald-700">Cleats/Gear</span>
                 </button>
               </div>
             )}

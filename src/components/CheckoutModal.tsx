@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, CheckCircle, ShieldCheck, Truck, CreditCard, Banknote, Sparkles } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { CartItem, Currency, OrderDetails } from '../types';
+import { CartItem, Currency, OrderDetails, OrderPreference } from '../types';
 import { formatCurrency, USD_TO_PKR } from '../data/products';
 
 interface CheckoutModalProps {
@@ -9,6 +9,7 @@ interface CheckoutModalProps {
   onClose: () => void;
   cart: CartItem[];
   currency: Currency;
+  orderPreference?: OrderPreference | null;
   onOrderComplete: (order: OrderDetails) => void;
 }
 
@@ -17,23 +18,34 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   onClose,
   cart,
   currency,
+  orderPreference,
   onOrderComplete,
 }) => {
-  if (!isOpen) return null;
-
-  const [name, setName] = useState('');
+  const [name, setName] = useState(orderPreference?.customerName || '');
   const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
-  const [address, setAddress] = useState('');
-  const [city, setCity] = useState(currency === 'PKR' ? 'Karachi' : 'New York');
-  const [country, setCountry] = useState(currency === 'PKR' ? 'Pakistan' : 'United States');
+  const [phone, setPhone] = useState(orderPreference?.phone || '');
+  const [address, setAddress] = useState(orderPreference?.address || '');
+  const [city, setCity] = useState(orderPreference?.city || (currency === 'PKR' ? 'Karachi' : 'New York'));
+  const [country, setCountry] = useState(orderPreference ? 'Pakistan' : (currency === 'PKR' ? 'Pakistan' : 'United States'));
   const [paymentMethod, setPaymentMethod] = useState<'cod' | 'card' | 'jazzcash' | 'easypaisa' | 'paypal'>(
     currency === 'PKR' ? 'cod' : 'card'
   );
   const [submittedOrder, setSubmittedOrder] = useState<OrderDetails | null>(null);
 
+  useEffect(() => {
+    if (orderPreference) {
+      setName(orderPreference.customerName);
+      setPhone(orderPreference.phone);
+      setAddress(orderPreference.address);
+      setCity(orderPreference.city);
+      setCountry('Pakistan');
+    }
+  }, [orderPreference, isOpen]);
+
+  if (!isOpen) return null;
+
   const subtotalUSD = cart.reduce((sum, item) => sum + item.product.priceUSD * item.qty, 0);
-  const shippingUSD = subtotalUSD >= 200 ? 0 : 15;
+  const shippingUSD = orderPreference?.mode === 'pickup' ? 0 : subtotalUSD >= 200 ? 0 : 15;
   const totalUSD = subtotalUSD + shippingUSD;
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -48,6 +60,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       address,
       city,
       country,
+      orderMode: orderPreference?.mode || 'delivery',
+      pickupOutlet: orderPreference?.pickupOutlet,
       paymentMethod,
       currency,
       items: [...cart],
@@ -116,7 +130,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 Thank You, {submittedOrder.customerName}!
               </h2>
               <p className="text-xs sm:text-sm font-bold text-black mt-2 max-w-md mx-auto">
-                Your footwear order has been confirmed. Our packaging team is preparing your dispatch.
+                Your footwear order is confirmed and QC-assigned. Use reference{' '}
+                <strong className="text-red-600 font-mono">{submittedOrder.orderId}</strong>{' '}
+                in our Order Tracker anytime.
               </p>
             </div>
 
@@ -324,10 +340,19 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               )}
             </div>
 
+            {/* Buyer Protection Trust Line */}
+            <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-black text-neutral-700 bg-neutral-50 py-2.5 px-3 rounded-xl border border-neutral-200">
+              <span>256-Bit Encrypted</span>
+              <span>·</span>
+              <span>Open-Parcel Inspection Allowed</span>
+              <span>·</span>
+              <span>7-Day Free Size Exchange</span>
+            </div>
+
             {/* Submit Action Button in Bold Green */}
             <button
               type="submit"
-              className="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm rounded-xl shadow-xl border-2 border-emerald-900 transition-all flex items-center justify-center space-x-2"
+              className="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm rounded-xl shadow-xl border-2 border-emerald-900 transition-all flex items-center justify-center space-x-2 cursor-pointer"
             >
               <ShieldCheck className="w-5 h-5" />
               <span>Confirm Footwear Order · {formatCurrency(totalUSD, currency)}</span>

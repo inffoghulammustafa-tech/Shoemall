@@ -49,16 +49,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         {/* Soft Radial Ground Shadow for Hyper-Realistic 3D Footwear Depth */}
         <div className="absolute bottom-2 w-3/4 h-8 bg-black/25 rounded-full blur-xl group-hover:scale-95 group-hover:opacity-40 transition-all duration-300 pointer-events-none" />
 
-        {/* Source Badge & Resolution Tag (Floating Minimalist) */}
+        {/* Authenticity / Status Badge (Floating Minimalist) */}
         <div className="absolute top-2 left-2 z-10 flex items-center gap-1.5 pointer-events-none">
           <span className="text-[10px] font-mono font-black tracking-wider px-2.5 py-0.5 rounded-full bg-black text-white shadow-md">
             {product.badge}
           </span>
-          {product.fromImage && (
-            <span className="text-[9px] font-mono font-black px-2 py-0.5 rounded-full bg-red-600 text-white shadow-md">
-              Img {product.fromImage}
-            </span>
-          )}
         </div>
 
         {/* Wishlist Heart Button - Clean Floating Pill */}
@@ -168,10 +163,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {/* Add to Cart Button */}
           <button
             onClick={handleAdd}
-            className="px-4 py-2.5 rounded-full text-xs font-black bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg transition-all duration-200 flex items-center space-x-1.5 whitespace-nowrap transform active:scale-95 hover:shadow-xl"
+            disabled={!product.inStock}
+            className={`px-4 py-2.5 rounded-full text-xs font-black shadow-lg transition-all duration-200 flex items-center space-x-1.5 whitespace-nowrap ${
+              product.inStock
+                ? 'bg-emerald-600 hover:bg-emerald-700 text-white transform active:scale-95 hover:shadow-xl cursor-pointer'
+                : 'bg-neutral-300 text-neutral-600 cursor-not-allowed'
+            }`}
           >
-            <ShoppingBag className="w-4 h-4 text-white" />
-            <span>{addedAnim ? 'Added!' : 'Add to Cart'}</span>
+            <ShoppingBag className="w-4 h-4" />
+            <span>
+              {!product.inStock ? 'Out of Stock' : addedAnim ? 'Added!' : 'Add to Cart'}
+            </span>
           </button>
         </div>
       </div>

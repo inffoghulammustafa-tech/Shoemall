@@ -10,13 +10,17 @@ import {
   ShieldCheck,
   ChevronDown
 } from 'lucide-react';
-import { PageType } from '../types';
+import { PageType, ContactInquiry } from '../types';
 
 interface ContactPageProps {
   onNavigatePage: (page: PageType) => void;
+  onSubmitInquiry?: (inquiry: Omit<ContactInquiry, 'id' | 'createdAt' | 'status'>) => void;
 }
 
-export const ContactPage: React.FC<ContactPageProps> = ({ onNavigatePage }) => {
+export const ContactPage: React.FC<ContactPageProps> = ({
+  onNavigatePage,
+  onSubmitInquiry,
+}) => {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -28,6 +32,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigatePage }) => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !phone.trim() || !message.trim()) return;
+    onSubmitInquiry?.({
+      name: name.trim(),
+      email: email.trim(),
+      phone: phone.trim(),
+      category,
+      message: message.trim(),
+    });
     setFormSubmitted(true);
     setTimeout(() => {
       setFormSubmitted(false);
@@ -104,7 +115,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigatePage }) => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
         
         {/* Card 1: Phone & WhatsApp */}
-        <div className="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col justify-between">
+        <div className="box-hover-dual-lines bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col justify-between hover:-translate-y-1">
           <div>
             <div className="w-12 h-12 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-700 mb-4 shadow">
               <Phone className="w-6 h-6" />
@@ -130,7 +141,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigatePage }) => {
         </div>
 
         {/* Card 2: Store Locations */}
-        <div className="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col justify-between">
+        <div className="box-hover-dual-lines bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col justify-between hover:-translate-y-1">
           <div>
             <div className="w-12 h-12 rounded-2xl bg-red-100 flex items-center justify-center text-red-600 mb-4 shadow">
               <MapPin className="w-6 h-6" />
@@ -156,7 +167,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigatePage }) => {
         </div>
 
         {/* Card 3: Email & Support */}
-        <div className="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col justify-between">
+        <div className="box-hover-dual-lines bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col justify-between hover:-translate-y-1">
           <div>
             <div className="w-12 h-12 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-700 mb-4 shadow">
               <Mail className="w-6 h-6" />
@@ -187,7 +198,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigatePage }) => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
         
         {/* Form Container */}
-        <div className="lg:col-span-7 bg-white/95 backdrop-blur-md rounded-3xl p-8 sm:p-10 shadow-2xl">
+        <div className="box-hover-dual-lines lg:col-span-7 bg-white/95 backdrop-blur-md rounded-3xl p-8 sm:p-10 shadow-2xl hover:-translate-y-1">
           <div className="mb-6">
             <div className="inline-block px-3 py-1 rounded-full bg-red-600 text-white font-black text-xs uppercase mb-2 shadow">
               SEND DIRECT MESSAGE
@@ -308,7 +319,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigatePage }) => {
         </div>
 
         {/* FAQs Container */}
-        <div className="lg:col-span-5 bg-white/95 backdrop-blur-md rounded-3xl p-8 sm:p-10 shadow-2xl flex flex-col justify-between">
+        <div className="box-hover-dual-lines lg:col-span-5 bg-white/95 backdrop-blur-md rounded-3xl p-8 sm:p-10 shadow-2xl flex flex-col justify-between hover:-translate-y-1">
           <div>
             <div className="inline-block px-3 py-1 rounded-full bg-emerald-600 text-white font-black text-xs uppercase mb-2 shadow">
               FREQUENTLY ASKED

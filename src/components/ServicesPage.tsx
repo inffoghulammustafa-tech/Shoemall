@@ -12,14 +12,19 @@ import {
   Layers,
   Award
 } from 'lucide-react';
-import { PageType, Currency } from '../types';
+import { PageType, Currency, ServiceBooking } from '../types';
 
 interface ServicesPageProps {
   onNavigatePage: (page: PageType) => void;
   currency: Currency;
+  onSubmitBooking?: (booking: Omit<ServiceBooking, 'id' | 'createdAt' | 'status'>) => void;
 }
 
-export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigatePage, currency }) => {
+export const ServicesPage: React.FC<ServicesPageProps> = ({
+  onNavigatePage,
+  currency,
+  onSubmitBooking,
+}) => {
   const [inquirySubmitted, setInquirySubmitted] = useState(false);
   const [serviceName, setServiceName] = useState('Custom Sole Fitting & Orthopedic Arch');
   const [customerName, setCustomerName] = useState('');
@@ -29,6 +34,12 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigatePage, curr
   const handleBooking = (e: React.FormEvent) => {
     e.preventDefault();
     if (!customerName || !customerPhone) return;
+    onSubmitBooking?.({
+      serviceName,
+      customerName: customerName.trim(),
+      customerPhone: customerPhone.trim(),
+      notes: customerNotes.trim(),
+    });
     setInquirySubmitted(true);
     setTimeout(() => {
       setInquirySubmitted(false);
@@ -190,8 +201,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigatePage, curr
         {servicesList.map((service) => (
           <div
             key={service.id}
-            className="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-7 shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between"
+            className="service-half-circle-box bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-7 shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between"
           >
+            <span className="service-corner-halfcircle" aria-hidden="true" />
             <div>
               {/* Top Badge & Category */}
               <div className="flex items-center justify-between mb-4">
@@ -254,7 +266,8 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigatePage, curr
       </div>
 
       {/* Interactive Service Inquiry Form (Borderless clean rounded container) */}
-      <div className="bg-white/95 backdrop-blur-md rounded-3xl p-8 sm:p-12 shadow-2xl max-w-4xl mx-auto">
+      <div className="service-half-circle-box bg-white/95 backdrop-blur-md rounded-3xl p-8 sm:p-12 shadow-2xl max-w-4xl mx-auto hover:-translate-y-1">
+        <span className="service-corner-halfcircle" aria-hidden="true" />
         <div className="text-center max-w-2xl mx-auto mb-8">
           <div className="inline-block px-3 py-1 rounded-full bg-red-600 text-white font-black text-xs uppercase mb-2 shadow">
             FAST BOOKING DESK

@@ -1,117 +1,263 @@
-import React from 'react';
-import { ArrowDown, Zap, Trophy, ShieldCheck, Truck, Sparkles } from 'lucide-react';
-import { PageType } from '../types';
+import React, { useState, useEffect } from 'react';
+import {
+  ArrowDown,
+  Zap,
+  Trophy,
+  ShieldCheck,
+  Truck,
+  Sparkles,
+  ChevronLeft,
+  ChevronRight,
+} from 'lucide-react';
+import { PageType, HeroSlide } from '../types';
+
+export const DEFAULT_HERO_SLIDES: HeroSlide[] = [
+  {
+    id: 'slide-1',
+    url: 'https://i.pinimg.com/736x/4a/af/83/4aaf834462b05bbb04a350b8aca50559.jpg',
+    alt: 'Championship Footwear Showcase Slide 1',
+  },
+  {
+    id: 'slide-2',
+    url: 'https://i.pinimg.com/736x/1b/d6/b2/1bd6b26f05c54ce58c4a02d2e55b9ba9.jpg',
+    alt: 'Championship Footwear Showcase Slide 2',
+  },
+  {
+    id: 'slide-3',
+    url: 'https://i.pinimg.com/736x/75/73/e9/7573e95ab379c5fe47ae7b8c913a56d0.jpg',
+    alt: 'Championship Footwear Showcase Slide 3',
+  },
+  {
+    id: 'slide-4',
+    url: 'https://i.pinimg.com/736x/97/1c/7c/971c7c76b4ea0218ede01c7d3c2399bd.jpg',
+    alt: 'Championship Footwear Showcase Slide 4',
+  },
+];
 
 interface HeroProps {
   onNavigatePage: (page: PageType) => void;
+  slides?: HeroSlide[];
 }
 
-export const Hero: React.FC<HeroProps> = ({ onNavigatePage }) => {
+export const Hero: React.FC<HeroProps> = ({
+  onNavigatePage,
+  slides = DEFAULT_HERO_SLIDES,
+}) => {
+  const activeSlides = slides.length > 0 ? slides : DEFAULT_HERO_SLIDES;
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [failedSlides, setFailedSlides] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    if (activeSlide >= activeSlides.length) {
+      setActiveSlide(0);
+    }
+  }, [activeSlides.length, activeSlide]);
+
+  useEffect(() => {
+    if (isPaused || activeSlides.length <= 1) return;
+    const interval = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % activeSlides.length);
+    }, 4000);
+    return () => window.clearInterval(interval);
+  }, [isPaused, activeSlides.length]);
+
+  const handlePrevSlide = () => {
+    setActiveSlide((prev) =>
+      prev === 0 ? activeSlides.length - 1 : prev - 1
+    );
+  };
+
+  const handleNextSlide = () => {
+    setActiveSlide((prev) => (prev + 1) % activeSlides.length);
+  };
+
   return (
-    <section id="hero" className="relative min-h-[85vh] flex items-center justify-center overflow-hidden pt-24 pb-16">
-      {/* Nike Shoe Background Watermark & Video blend */}
-      <div className="absolute inset-0 w-full h-full overflow-hidden z-0 pointer-events-none">
-        <video
-          className="w-full h-full object-cover scale-105 opacity-15 mix-blend-multiply"
-          autoPlay
-          loop
-          muted
-          playsInline
-          poster="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1600&q=80"
-        >
-          <source src="https://assets.mixkit.co/videos/preview/mixkit-shoes-of-a-runner-in-a-race-43285-large.mp4" type="video/mp4" />
-        </video>
+    <section
+      id="hero"
+      className="relative min-h-[88vh] flex items-center overflow-hidden pt-28 pb-16 bg-gradient-to-br from-neutral-950 via-[#121622] to-black"
+    >
+      {/* Subtle Ambient Studio Lighting Behind Hero Split */}
+      <div
+        className="absolute -top-24 left-1/4 w-[520px] h-[520px] rounded-full bg-red-600/10 blur-[120px] pointer-events-none"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute -bottom-24 right-1/4 w-[520px] h-[520px] rounded-full bg-amber-500/10 blur-[120px] pointer-events-none"
+        aria-hidden="true"
+      />
 
-        {/* Large Faded Nike Swoosh Silhouette in background */}
-        <svg
-          className="absolute -right-20 top-1/4 w-[750px] max-w-none opacity-20 text-black fill-current pointer-events-none transform -rotate-12"
-          viewBox="0 0 100 35"
-        >
-          <path d="M5 28 C25 35, 60 25, 95 2 C75 18, 45 28, 5 28 Z" />
-        </svg>
+      {/* Split Showcase Container */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+          {/* Left Column: Primary Headline & Department Navigation */}
+          <div className="lg:col-span-6 xl:col-span-7 text-center lg:text-left">
+            <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-white text-xs font-black mb-5 shadow-sm border border-white/20">
+              <Zap className="w-4 h-4 text-red-400" />
+              <span className="tracking-wide">
+                PREMIUM FOOTWEAR FOR MEN, WOMEN, BOYS & SPORTS
+              </span>
+            </div>
 
-        {/* Radial Yellow Blend */}
-        <div className="absolute inset-0 bg-[#fed828]/70" />
-      </div>
+            <h1 className="text-4xl sm:text-5xl xl:text-6xl font-black tracking-tight text-white mb-5 leading-[1.08] font-display">
+              REALISTIC COMFORT & <br />
+              <span className="text-red-500 underline decoration-emerald-500 decoration-6 underline-offset-8">
+                CHAMPIONSHIP PERFORMANCE
+              </span>
+            </h1>
 
-      {/* Hero Content */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        {/* Subtitle tag */}
-        <div className="inline-flex items-center space-x-2 px-5 py-2 rounded-full bg-black/10 backdrop-blur-md text-black text-xs font-black mb-6 shadow-sm">
-          <Zap className="w-4 h-4 text-red-600" />
-          <span className="tracking-wide">PREMIUM FOOTWEAR FOR MEN, WOMEN, BOYS & SPORTS</span>
-        </div>
+            <p className="max-w-xl mx-auto lg:mx-0 text-white/85 text-sm sm:text-base xl:text-lg mb-8 leading-relaxed font-bold">
+              Engineered for lasting durability and verified comfort: Men's sneakers & formal dress shoes, Women's luxury stilettos, Boys' LED trainers, and pro Sports spikes & cleats.
+            </p>
 
-        {/* Primary Headline in Bold Black & Red */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-black mb-6 leading-tight font-display">
-          REALISTIC COMFORT & <br />
-          <span className="text-red-600 underline decoration-emerald-600 decoration-8">
-            CHAMPIONSHIP PERFORMANCE
-          </span>
-        </h1>
+            {/* 4 Child Page Action Buttons */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-8">
+              <button
+                onClick={() => onNavigatePage('women')}
+                className="px-5 py-3 rounded-xl font-black bg-emerald-600 text-white shadow-xl hover:bg-emerald-700 transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-xs sm:text-sm cursor-pointer"
+              >
+                <span>Women's Collection</span>
+              </button>
 
-        {/* Supporting description */}
-        <p className="max-w-2xl mx-auto text-black text-base sm:text-lg md:text-xl mb-10 leading-relaxed font-bold">
-          Explore authentic high-definition footwear: Men's sneakers & boots (Image 1), Women's luxury stilettos (Image 2), Boys' glowing trainers (Image 3), and Sports cricket & football cleats (Image 4).
-        </p>
+              <button
+                onClick={() => onNavigatePage('men')}
+                className="px-5 py-3 rounded-xl font-black bg-red-600 text-white shadow-xl hover:bg-red-700 transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-xs sm:text-sm cursor-pointer"
+              >
+                <span>Men's Collection</span>
+              </button>
 
-        {/* 4 Child Page Action Buttons (Clean rounded pill style as requested) */}
-        <div className="flex flex-wrap items-center justify-center gap-3.5 mb-10">
-          <button
-            onClick={() => onNavigatePage('women')}
-            className="px-6 py-3.5 rounded-xl font-black bg-emerald-600 text-white shadow-xl hover:bg-emerald-700 transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-xs sm:text-sm"
-          >
-            <span>Women's Page (Img 2)</span>
-          </button>
-          
-          <button
-            onClick={() => onNavigatePage('men')}
-            className="px-6 py-3.5 rounded-xl font-black bg-red-600 text-white shadow-xl hover:bg-red-700 transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-xs sm:text-sm"
-          >
-            <span>Men's Page (Img 1)</span>
-          </button>
-          
-          <button
-            onClick={() => onNavigatePage('boys')}
-            className="px-6 py-3.5 rounded-xl font-black bg-emerald-600 text-white shadow-xl hover:bg-emerald-700 transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-xs sm:text-sm"
-          >
-            <span>Boys' Page (Img 3)</span>
-          </button>
-          
-          <button
-            onClick={() => onNavigatePage('sports')}
-            className="px-6 py-3.5 rounded-xl font-black bg-red-600 text-white shadow-xl hover:bg-red-700 transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-xs sm:text-sm"
-          >
-            <Trophy className="w-4 h-4 text-yellow-300" />
-            <span>Sports Page (Cleats & Gear)</span>
-          </button>
-        </div>
+              <button
+                onClick={() => onNavigatePage('boys')}
+                className="px-5 py-3 rounded-xl font-black bg-emerald-600 text-white shadow-xl hover:bg-emerald-700 transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-xs sm:text-sm cursor-pointer"
+              >
+                <span>Boys' Sneakers</span>
+              </button>
 
-        {/* Feature Badges Strip (Clean frameless pill layout without harsh boxes) */}
-        <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-black text-black">
-          <span className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/70 backdrop-blur-sm shadow-md">
-            <ShieldCheck className="w-4 h-4 text-emerald-700" />
-            <span>100% Authentic Footwear</span>
-          </span>
-          <span className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/70 backdrop-blur-sm shadow-md">
-            <Truck className="w-4 h-4 text-red-600" />
-            <span>Free Express Shipping across Pakistan</span>
-          </span>
-          <span className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/70 backdrop-blur-sm shadow-md">
-            <Sparkles className="w-4 h-4 text-yellow-600" />
-            <span>Cash on Delivery (COD)</span>
-          </span>
-        </div>
+              <button
+                onClick={() => onNavigatePage('sports')}
+                className="px-5 py-3 rounded-xl font-black bg-red-600 text-white shadow-xl hover:bg-red-700 transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-xs sm:text-sm cursor-pointer"
+              >
+                <Trophy className="w-4 h-4 text-yellow-300" />
+                <span>Sports Cleats & Gear</span>
+              </button>
+            </div>
 
-        {/* Scroll indicator */}
-        <div className="mt-12 flex justify-center">
-          <a
-            href="#catalog"
-            className="inline-flex items-center space-x-2 text-xs font-black uppercase tracking-wider text-black bg-white/80 backdrop-blur-sm px-5 py-2 rounded-full hover:bg-black hover:text-white transition-all shadow-md"
-          >
-            <span>Scroll to Realistic Footwear</span>
-            <ArrowDown className="w-4 h-4 animate-bounce text-red-600" />
-          </a>
+            {/* Feature Badges Strip */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs font-black text-white">
+              <span className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/15">
+                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <span>18-Point QC & 90-Day Warranty</span>
+              </span>
+              <span className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/15">
+                <Truck className="w-4 h-4 text-red-400" />
+                <span>Free Express Shipping (2–4 Days)</span>
+              </span>
+              <span className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/15">
+                <Sparkles className="w-4 h-4 text-yellow-400" />
+                <span>Open-Parcel COD · 4.9★</span>
+              </span>
+            </div>
+
+            {/* Scroll indicator */}
+            <div className="mt-8 flex justify-center lg:justify-start">
+              <a
+                href="#catalog"
+                className="inline-flex items-center space-x-2 text-xs font-black uppercase tracking-wider text-white bg-white/10 backdrop-blur-md px-5 py-2.5 rounded-full hover:bg-white hover:text-black transition-all shadow-md border border-white/20"
+              >
+                <span>Explore Full Catalog</span>
+                <ArrowDown className="w-4 h-4 animate-bounce text-red-400" />
+              </a>
+            </div>
+          </div>
+
+          {/* Right Column: Frameless Big Image Slider (Only Images, No Outer Box) */}
+          <div className="lg:col-span-6 xl:col-span-5">
+            <div
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+              aria-roledescription="carousel"
+              aria-label="Championship Footwear Showcase Slider"
+              className="relative w-full max-w-[520px] mx-auto group"
+            >
+              {/* Pure Image Viewport — Zero Outer Box, Big Size, Crisp Native Sharpness */}
+              <div className="relative w-full h-[460px] sm:h-[560px] lg:h-[620px] overflow-hidden">
+                <div
+                  className="flex w-full h-full transition-transform duration-700 ease-out"
+                  style={{ transform: `translateX(-${activeSlide * 100}%)` }}
+                >
+                  {activeSlides.map((slide) => (
+                    <div
+                      key={slide.id}
+                      className="relative w-full h-full shrink-0 flex items-center justify-center"
+                    >
+                      {!failedSlides[slide.id] ? (
+                        <img
+                          src={slide.url}
+                          alt={slide.alt}
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setFailedSlides((prev) => ({
+                              ...prev,
+                              [slide.id]: true,
+                            }))
+                          }
+                          className="w-full h-full object-contain rounded-3xl drop-shadow-[0_24px_45px_rgba(0,0,0,0.75)] select-none"
+                          style={{
+                            imageRendering: 'auto',
+                            filter: 'contrast(1.04) saturate(1.05)',
+                          }}
+                        />
+                      ) : (
+                        <div className="w-full h-full rounded-3xl bg-neutral-900/60 flex flex-col items-center justify-center text-white/70 p-6 text-center">
+                          <Trophy className="w-10 h-10 text-amber-400 mb-2" />
+                          <span className="text-xs font-black">
+                            {slide.alt}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+
+                {/* Minimal Floating Prev / Next Controls */}
+                <button
+                  type="button"
+                  onClick={handlePrevSlide}
+                  aria-label="Previous shoe slide"
+                  className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/55 hover:bg-red-600 text-white flex items-center justify-center backdrop-blur-md transition-all cursor-pointer shadow-lg opacity-80 group-hover:opacity-100"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleNextSlide}
+                  aria-label="Next shoe slide"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/55 hover:bg-red-600 text-white flex items-center justify-center backdrop-blur-md transition-all cursor-pointer shadow-lg opacity-80 group-hover:opacity-100"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Clean Floating Dots below image (No Box) */}
+              <div className="mt-4 flex items-center justify-center gap-2">
+                {activeSlides.map((slide, idx) => (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    onClick={() => setActiveSlide(idx)}
+                    aria-label={`View slide ${idx + 1}`}
+                    aria-current={activeSlide === idx ? 'true' : undefined}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      activeSlide === idx
+                        ? 'w-7 bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.75)]'
+                        : 'w-2 bg-white/35 hover:bg-white/75'
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -1,15 +1,30 @@
-import React, { useState } from 'react';
-import { products } from './data/products';
-import { Product, Currency, CartItem, FilterCategory, SortOption, OrderDetails, PageType } from './types';
+import React, { useState, useEffect } from 'react';
+import { products as defaultProducts } from './data/products';
+import {
+  Product,
+  Currency,
+  CartItem,
+  FilterCategory,
+  SortOption,
+  OrderDetails,
+  PageType,
+  OrderPreference,
+  HeroSlide,
+  ServiceBooking,
+  ContactInquiry,
+} from './types';
 import { ParticleCanvas } from './components/ParticleCanvas';
 import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
+import { Hero, DEFAULT_HERO_SLIDES } from './components/Hero';
 import { PromoBanner } from './components/PromoBanner';
+import { OrderPreferenceCard } from './components/OrderPreferenceCard';
 import { ProductCatalog } from './components/ProductCatalog';
+import { TrustSection } from './components/TrustSection';
 import { ChildPageSection } from './components/ChildPageSection';
 import { ServicesPage } from './components/ServicesPage';
 import { AboutPage } from './components/AboutPage';
 import { ContactPage } from './components/ContactPage';
+import { AdminPage } from './components/AdminPage';
 import { ProductModal } from './components/ProductModal';
 import { CartDrawer } from './components/CartDrawer';
 import { WishlistDrawer } from './components/WishlistDrawer';
@@ -17,11 +32,30 @@ import { CheckoutModal } from './components/CheckoutModal';
 import { Footer } from './components/Footer';
 import { FloatingActionButtons } from './components/FloatingActionButtons';
 
+const readStorage = <T,>(key: string, fallback: T): T => {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+};
+
 export const App: React.FC = () => {
   const [currency, setCurrency] = useState<Currency>('USD');
   const [currentPage, setCurrentPage] = useState<PageType>('all');
-  const [cart, setCart] = useState<CartItem[]>([]);
-  const [wishlist, setWishlist] = useState<string[]>([]);
+  const [catalogProducts, setCatalogProducts] = useState<Product[]>(() =>
+    readStorage<Product[]>('neonkicks_products', defaultProducts)
+  );
+  const [heroSlides, setHeroSlides] = useState<HeroSlide[]>(() =>
+    readStorage<HeroSlide[]>('neonkicks_hero_slides', DEFAULT_HERO_SLIDES)
+  );
+  const [cart, setCart] = useState<CartItem[]>(() =>
+    readStorage<CartItem[]>('neonkicks_cart', [])
+  );
+  const [wishlist, setWishlist] = useState<string[]>(() =>
+    readStorage<string[]>('neonkicks_wishlist', [])
+  );
   const [activeFilter, setActiveFilter] = useState<FilterCategory>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortOption, setSortOption] = useState<SortOption>('featured');
@@ -30,7 +64,89 @@ export const App: React.FC = () => {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [orderPreference, setOrderPreference] = useState<OrderPreference | null>(() => {
+    try {
+      const saved = localStorage.getItem('veltri_order_preference');
+      return saved ? (JSON.parse(saved) as OrderPreference) : null;
+    } catch {
+      return null;
+    }
+  });
+  const [isOrderNotificationOpen, setIsOrderNotificationOpen] = useState(false);
+  const [savedOrders, setSavedOrders] = useState<OrderDetails[]>(() =>
+    readStorage<OrderDetails[]>('neonkicks_orders', [])
+  );
+  const [serviceBookings, setServiceBookings] = useState<ServiceBooking[]>(() =>
+    readStorage<ServiceBooking[]>('neonkicks_service_bookings', [])
+  );
+  const [contactInquiries, setContactInquiries] = useState<ContactInquiry[]>(() =>
+    readStorage<ContactInquiry[]>('neonkicks_contact_inquiries', [])
+  );
   const [toast, setToast] = useState<{ message: string; type?: 'cyan' | 'crimson' } | null>(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('neonkicks_cart', JSON.stringify(cart));
+    } catch {
+      // safe fallback
+    }
+  }, [cart]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('neonkicks_wishlist', JSON.stringify(wishlist));
+    } catch {
+      // safe fallback
+    }
+  }, [wishlist]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('neonkicks_products', JSON.stringify(catalogProducts));
+    } catch {
+      // safe fallback
+    }
+  }, [catalogProducts]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('neonkicks_hero_slides', JSON.stringify(heroSlides));
+    } catch {
+      // safe fallback
+    }
+  }, [heroSlides]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('neonkicks_orders', JSON.stringify(savedOrders));
+    } catch {
+      // safe fallback
+    }
+  }, [savedOrders]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('neonkicks_service_bookings', JSON.stringify(serviceBookings));
+    } catch {
+      // safe fallback
+    }
+  }, [serviceBookings]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('neonkicks_contact_inquiries', JSON.stringify(contactInquiries));
+    } catch {
+      // safe fallback
+    }
+  }, [contactInquiries]);
+
+  useEffect(() => {
+    if (orderPreference) return;
+    const timer = window.setTimeout(() => {
+      setIsOrderNotificationOpen(true);
+    }, 900);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const showToast = (message: string, type: 'cyan' | 'crimson' = 'cyan') => {
     setToast({ message, type });
@@ -125,8 +241,121 @@ export const App: React.FC = () => {
     });
   };
 
-  const handleOrderComplete = (_order: OrderDetails) => {
+  const handleSaveOrderPreference = (pref: OrderPreference) => {
+    setOrderPreference(pref);
+    setIsOrderNotificationOpen(false);
+    try {
+      localStorage.setItem('veltri_order_preference', JSON.stringify(pref));
+    } catch {
+      // safe fallback
+    }
+    showToast(
+      pref.mode === 'delivery'
+        ? `Delivery location saved for ${pref.city}!`
+        : `Pickup confirmed at ${pref.pickupOutlet || pref.city}!`,
+      'cyan'
+    );
+  };
+
+  const handleOrderComplete = (order: OrderDetails) => {
     setCart([]);
+    setSavedOrders((prev) => [{ ...order, statusStage: 1 }, ...prev]);
+    showToast(`Order ${order.orderId} confirmed & ready to track!`, 'cyan');
+  };
+
+  // Admin & Store Operations Handlers
+  const handleAddProduct = (product: Product) => {
+    setCatalogProducts((prev) => [product, ...prev]);
+    showToast(`Published ${product.name} to catalog!`, 'cyan');
+  };
+
+  const handleUpdateProduct = (productId: string, updates: Partial<Product>) => {
+    setCatalogProducts((prev) =>
+      prev.map((p) => (p.id === productId ? { ...p, ...updates } : p))
+    );
+  };
+
+  const handleDeleteProduct = (productId: string) => {
+    setCatalogProducts((prev) => prev.filter((p) => p.id !== productId));
+    showToast('Product removed from catalog', 'crimson');
+  };
+
+  const handleResetCatalog = () => {
+    setCatalogProducts(defaultProducts);
+    showToast('Catalog restored to default footwear collection', 'cyan');
+  };
+
+  const handleUpdateOrderStage = (orderId: string, stage: 0 | 1 | 2 | 3) => {
+    setSavedOrders((prev) =>
+      prev.map((o) => (o.orderId === orderId ? { ...o, statusStage: stage } : o))
+    );
+    showToast(`Updated ${orderId} dispatch status`, 'cyan');
+  };
+
+  const handleSubmitBooking = (
+    booking: Omit<ServiceBooking, 'id' | 'createdAt' | 'status'>
+  ) => {
+    const newBooking: ServiceBooking = {
+      ...booking,
+      id: `BK-${Date.now().toString().slice(-5)}`,
+      createdAt: new Date().toLocaleString(),
+      status: 'Pending',
+    };
+    setServiceBookings((prev) => [newBooking, ...prev]);
+    showToast('Service appointment logged in Admin Console!', 'cyan');
+  };
+
+  const handleToggleBookingStatus = (bookingId: string) => {
+    setServiceBookings((prev) =>
+      prev.map((b) =>
+        b.id === bookingId
+          ? { ...b, status: b.status === 'Pending' ? 'Completed' : 'Pending' }
+          : b
+      )
+    );
+  };
+
+  const handleSubmitInquiry = (
+    inquiry: Omit<ContactInquiry, 'id' | 'createdAt' | 'status'>
+  ) => {
+    const newInquiry: ContactInquiry = {
+      ...inquiry,
+      id: `MSG-${Date.now().toString().slice(-5)}`,
+      createdAt: new Date().toLocaleString(),
+      status: 'New',
+    };
+    setContactInquiries((prev) => [newInquiry, ...prev]);
+    showToast('Message received by Support & Admin Desk!', 'cyan');
+  };
+
+  const handleToggleInquiryStatus = (inquiryId: string) => {
+    setContactInquiries((prev) =>
+      prev.map((m) =>
+        m.id === inquiryId
+          ? { ...m, status: m.status === 'New' ? 'Resolved' : 'New' }
+          : m
+      )
+    );
+  };
+
+  const handleAddHeroSlide = (url: string, alt: string) => {
+    setHeroSlides((prev) => [
+      ...prev,
+      { id: `slide-${Date.now()}`, url, alt },
+    ]);
+    showToast('Added new slide to Hero showcase!', 'cyan');
+  };
+
+  const handleRemoveHeroSlide = (slideId: string) => {
+    setHeroSlides((prev) =>
+      prev.length > 1 ? prev.filter((s) => s.id !== slideId) : prev
+    );
+    showToast('Slide removed from Hero showcase', 'crimson');
+  };
+
+  const handleResetHeroSlides = () => {
+    setHeroSlides(DEFAULT_HERO_SLIDES);
+    showToast('Hero slider restored to default 4 images', 'cyan');
   };
 
   const totalCartCount = cart.reduce((sum, item) => sum + item.qty, 0);
@@ -148,6 +377,7 @@ export const App: React.FC = () => {
         onOpenWishlist={() => setIsWishlistOpen(true)}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
+        logoUrl="/assets/logo.png"
       />
 
       {/* Main Content Area */}
@@ -155,12 +385,12 @@ export const App: React.FC = () => {
         {currentPage === 'all' && (
           /* Main Parent Page (All Shoes Hub) */
           <>
-            <Hero onNavigatePage={handleNavigatePage} />
+            <Hero onNavigatePage={handleNavigatePage} slides={heroSlides} />
 
             <PromoBanner currency={currency} />
 
             <ProductCatalog
-              products={products}
+              products={catalogProducts}
               currency={currency}
               activeFilter={activeFilter}
               onFilterChange={setActiveFilter}
@@ -174,12 +404,18 @@ export const App: React.FC = () => {
               onToggleWishlist={handleToggleWishlist}
               onQuickView={(p) => setQuickViewProduct(p)}
             />
+
+            <TrustSection savedOrders={savedOrders} />
           </>
         )}
 
         {/* Dedicated Services Page */}
         {currentPage === 'services' && (
-          <ServicesPage onNavigatePage={handleNavigatePage} currency={currency} />
+          <ServicesPage
+            onNavigatePage={handleNavigatePage}
+            currency={currency}
+            onSubmitBooking={handleSubmitBooking}
+          />
         )}
 
         {/* Dedicated About Us Page */}
@@ -189,7 +425,33 @@ export const App: React.FC = () => {
 
         {/* Dedicated Contact Page */}
         {currentPage === 'contact' && (
-          <ContactPage onNavigatePage={handleNavigatePage} />
+          <ContactPage
+            onNavigatePage={handleNavigatePage}
+            onSubmitInquiry={handleSubmitInquiry}
+          />
+        )}
+
+        {/* Store Admin Console */}
+        {currentPage === 'admin' && (
+          <AdminPage
+            currency={currency}
+            products={catalogProducts}
+            orders={savedOrders}
+            heroSlides={heroSlides}
+            serviceBookings={serviceBookings}
+            contactInquiries={contactInquiries}
+            onNavigatePage={handleNavigatePage}
+            onAddProduct={handleAddProduct}
+            onUpdateProduct={handleUpdateProduct}
+            onDeleteProduct={handleDeleteProduct}
+            onResetCatalog={handleResetCatalog}
+            onUpdateOrderStage={handleUpdateOrderStage}
+            onToggleBookingStatus={handleToggleBookingStatus}
+            onToggleInquiryStatus={handleToggleInquiryStatus}
+            onAddHeroSlide={handleAddHeroSlide}
+            onRemoveHeroSlide={handleRemoveHeroSlide}
+            onResetHeroSlides={handleResetHeroSlides}
+          />
         )}
 
         {/* Dedicated Child Shoe Pages: Women, Men, Boys, or Sports */}
@@ -199,7 +461,7 @@ export const App: React.FC = () => {
           currentPage === 'sports') && (
           <ChildPageSection
             pageType={currentPage}
-            products={products}
+            products={catalogProducts}
             currency={currency}
             onBackToAll={() => handleNavigatePage('all')}
             onNavigatePage={handleNavigatePage}
@@ -214,7 +476,7 @@ export const App: React.FC = () => {
       </main>
 
       {/* Footer */}
-      <Footer onNavigatePage={handleNavigatePage} />
+      <Footer onNavigatePage={handleNavigatePage} logoUrl="/assets/logo.png" />
 
       {/* Floating Action Buttons: Scroll to Top (Arrow) & WhatsApp Button */}
       <FloatingActionButtons />
@@ -249,7 +511,7 @@ export const App: React.FC = () => {
         isOpen={isWishlistOpen}
         onClose={() => setIsWishlistOpen(false)}
         wishlistIds={wishlist}
-        products={products}
+        products={catalogProducts}
         currency={currency}
         onAddToCart={(p) => {
           handleAddToCart(p);
@@ -259,12 +521,21 @@ export const App: React.FC = () => {
         onRemoveFromWishlist={handleToggleWishlist}
       />
 
+      {/* Order Preference Notification Popup (auto-removes when filled or dismissed) */}
+      <OrderPreferenceCard
+        isOpen={isOrderNotificationOpen}
+        onClose={() => setIsOrderNotificationOpen(false)}
+        savedPreference={orderPreference}
+        onSavePreference={handleSaveOrderPreference}
+      />
+
       {/* Checkout Modal */}
       <CheckoutModal
         isOpen={isCheckoutOpen}
         onClose={() => setIsCheckoutOpen(false)}
         cart={cart}
         currency={currency}
+        orderPreference={orderPreference}
         onOrderComplete={handleOrderComplete}
       />
 

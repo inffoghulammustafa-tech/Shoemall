@@ -1,5 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { ShoppingBag, Heart, Search, Menu, X, ChevronDown, Trophy, Sparkles, Phone, Info, Wrench } from 'lucide-react';
+import React, { useState } from 'react';
+import { ShoppingBag, Heart, Search, Menu, X, Trophy, Phone, Info, Wrench, Shield } from 'lucide-react';
 import { Currency, PageType } from '../types';
 
 interface NavbarProps {
@@ -13,6 +13,7 @@ interface NavbarProps {
   onOpenWishlist: () => void;
   searchQuery: string;
   onSearchChange: (q: string) => void;
+  logoUrl?: string;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -26,25 +27,13 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenWishlist,
   searchQuery,
   onSearchChange,
+  logoUrl = '/assets/logo.png',
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setDropdownOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
 
   const handleSelectPage = (page: PageType) => {
     onNavigate(page);
-    setDropdownOpen(false);
     setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -53,131 +42,26 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header className="fixed top-0 left-0 w-full z-40 bg-[#fed828] border-b-4 border-red-600 shadow-xl transition-all duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
         
-        {/* Zone 1: Brand Wordmark (Black & Red bold) */}
+        {/* Zone 1: Official Logo (Frameless & Big, Camera Removed) */}
         <button
           onClick={() => handleSelectPage('all')}
-          className="flex items-center space-x-2.5 group whitespace-nowrap shrink-0 text-left"
+          className="flex items-center whitespace-nowrap shrink-0 text-left py-1 group"
+          title="NEONKICKS - Official Store Home"
         >
-          <div className="w-10 h-10 rounded-xl bg-red-600 border-2 border-black flex items-center justify-center shadow-md transform group-hover:scale-105 transition-transform duration-200">
-            <span className="text-white font-black text-xl">👟</span>
-          </div>
-          <span className="text-xl sm:text-2xl font-black tracking-wider text-black">
-            NEON<span className="text-red-600 underline decoration-black decoration-2">KICKS</span>
-          </span>
+          <img
+            src={logoUrl}
+            alt="NEONKICKS Official Logo"
+            className="h-12 sm:h-14 md:h-16 w-auto max-w-[200px] sm:max-w-[250px] md:max-w-[290px] object-contain transform group-hover:scale-105 transition-transform duration-200"
+            referrerPolicy="no-referrer"
+          />
         </button>
 
-        {/* Zone 2: Navigation Links with All Shoes Dropdown & New Pages */}
+        {/* Zone 2: Navigation Links */}
         <nav className="hidden lg:flex items-center space-x-3 xl:space-x-5 font-black text-xs sm:text-sm tracking-wide">
-          
-          {/* All Shoes Parent Item with Child Pages Dropdown */}
-          <div className="relative" ref={dropdownRef}>
-            <button
-              onClick={() => setDropdownOpen(!dropdownOpen)}
-              onMouseEnter={() => setDropdownOpen(true)}
-              className={`flex items-center space-x-1 px-3 py-1.5 rounded-lg border-2 transition-all whitespace-nowrap shrink-0 ${
-                currentPage === 'all'
-                  ? 'bg-red-600 text-white border-black shadow-md'
-                  : 'bg-white/80 text-black border-transparent hover:border-black hover:bg-white'
-              }`}
-            >
-              <span>All Shoes</span>
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${dropdownOpen ? 'rotate-180' : ''}`} />
-            </button>
-
-            {/* Child Pages Dropdown Menu */}
-            {dropdownOpen && (
-              <div
-                onMouseLeave={() => setDropdownOpen(false)}
-                className="absolute left-0 mt-2 w-64 bg-white rounded-2xl border-4 border-red-600 shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150"
-              >
-                <div className="px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-black border-b border-gray-200">
-                  Main Store Hub
-                </div>
-                <button
-                  onClick={() => handleSelectPage('all')}
-                  className={`w-full text-left px-3 py-2 rounded-xl text-xs font-black transition-all flex items-center justify-between ${
-                    currentPage === 'all'
-                      ? 'bg-red-600 text-white'
-                      : 'text-black hover:bg-yellow-100'
-                  }`}
-                >
-                  <span className="flex items-center gap-2">
-                    <span>👟</span> All Footwear Overview
-                  </span>
-                  <span className="text-[10px] font-mono font-bold">Hub</span>
-                </button>
-
-                <div className="px-3 pt-2 pb-1 text-[10px] font-black uppercase tracking-wider text-red-600 border-t border-gray-200 mt-1">
-                  Child Sub-Pages
-                </div>
-
-                {/* Child Page: Women's Shoes */}
-                <button
-                  onClick={() => handleSelectPage('women')}
-                  className={`w-full text-left px-3 py-2 rounded-xl text-xs font-black transition-all flex items-center justify-between ${
-                    currentPage === 'women'
-                      ? 'bg-emerald-600 text-white'
-                      : 'text-black hover:bg-yellow-100'
-                  }`}
-                >
-                  <span className="flex items-center gap-2">
-                    <span className="text-red-600">♀</span> Women's Shoes
-                  </span>
-                  <span className="text-[10px] font-mono font-bold text-red-600">Img 2</span>
-                </button>
-
-                {/* Child Page: Men's Shoes */}
-                <button
-                  onClick={() => handleSelectPage('men')}
-                  className={`w-full text-left px-3 py-2 rounded-xl text-xs font-black transition-all flex items-center justify-between ${
-                    currentPage === 'men'
-                      ? 'bg-red-600 text-white'
-                      : 'text-black hover:bg-yellow-100'
-                  }`}
-                >
-                  <span className="flex items-center gap-2">
-                    <span className="text-emerald-700">♂</span> Men's Shoes
-                  </span>
-                  <span className="text-[10px] font-mono font-bold text-emerald-700">Img 1</span>
-                </button>
-
-                {/* Child Page: Boys' Shoes */}
-                <button
-                  onClick={() => handleSelectPage('boys')}
-                  className={`w-full text-left px-3 py-2 rounded-xl text-xs font-black transition-all flex items-center justify-between ${
-                    currentPage === 'boys'
-                      ? 'bg-emerald-600 text-white'
-                      : 'text-black hover:bg-yellow-100'
-                  }`}
-                >
-                  <span className="flex items-center gap-2">
-                    <span className="text-red-600">⚡</span> Boys' Shoes
-                  </span>
-                  <span className="text-[10px] font-mono font-bold text-red-600">Img 3</span>
-                </button>
-
-                {/* Child Page: Sports Shoes */}
-                <button
-                  onClick={() => handleSelectPage('sports')}
-                  className={`w-full text-left px-3 py-2 rounded-xl text-xs font-black transition-all flex items-center justify-between ${
-                    currentPage === 'sports'
-                      ? 'bg-red-600 text-white'
-                      : 'text-black hover:bg-yellow-100'
-                  }`}
-                >
-                  <span className="flex items-center gap-2">
-                    <Trophy className="w-3.5 h-3.5 text-emerald-700" /> Sports & Cleats
-                  </span>
-                  <span className="text-[10px] font-mono font-bold text-emerald-700">Cleats/Gear</span>
-                </button>
-              </div>
-            )}
-          </div>
-
           {/* Quick Direct Link: Women */}
           <button
             onClick={() => handleSelectPage('women')}
-            className={`px-2 py-1 rounded-lg transition-colors whitespace-nowrap shrink-0 flex items-center space-x-1 ${
+            className={`px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap shrink-0 flex items-center space-x-1 ${
               currentPage === 'women'
                 ? 'bg-emerald-600 text-white shadow-sm'
                 : 'text-black hover:text-red-600'
@@ -252,7 +136,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* NEW PAGE: Contact Page */}
           <button
             onClick={() => handleSelectPage('contact')}
-            className={`px-3 py-1 rounded-lg transition-all whitespace-nowrap shrink-0 flex items-center space-x-1 border-2 ${
+            className={`px-3 py-1 rounded-lg transition-all whitespace-nowrap shrink-0 flex items-center space-x-1 border-2 cursor-pointer ${
               currentPage === 'contact'
                 ? 'bg-emerald-600 text-white border-black shadow-md'
                 : 'bg-white/80 text-black border-transparent hover:border-black hover:bg-white'
@@ -260,6 +144,19 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <Phone className="w-3.5 h-3.5 text-red-600" />
             <span>Contact</span>
+          </button>
+
+          {/* Admin Console Page */}
+          <button
+            onClick={() => handleSelectPage('admin')}
+            className={`px-3 py-1 rounded-lg transition-all whitespace-nowrap shrink-0 flex items-center space-x-1 border-2 cursor-pointer ${
+              currentPage === 'admin'
+                ? 'bg-black text-amber-400 border-black shadow-md'
+                : 'bg-black/90 text-white border-transparent hover:bg-black'
+            }`}
+          >
+            <Shield className="w-3.5 h-3.5 text-amber-400" />
+            <span>Admin</span>
           </button>
         </nav>
 
@@ -383,18 +280,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       {mobileMenuOpen && (
         <div className="lg:hidden bg-[#fed828] border-t-2 border-black px-6 py-5 space-y-4 shadow-2xl">
           <div className="space-y-2 font-black text-sm">
-            <button
-              onClick={() => handleSelectPage('all')}
-              className={`block w-full text-left py-2 px-3 rounded-xl border-2 ${
-                currentPage === 'all'
-                  ? 'bg-red-600 text-white border-black'
-                  : 'bg-white text-black border-black'
-              }`}
-            >
-              👟 All Shoes (Main Hub)
-            </button>
-
-            <div className="grid grid-cols-2 gap-2 pt-2">
+            <div className="grid grid-cols-2 gap-2">
               <button
                 onClick={() => handleSelectPage('women')}
                 className={`py-2 px-3 rounded-xl border-2 text-xs font-black text-left ${
@@ -403,7 +289,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     : 'bg-white text-black border-black'
                 }`}
               >
-                ♀ Women (Img 2)
+                Women's Shoes
               </button>
 
               <button
@@ -414,7 +300,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     : 'bg-white text-black border-black'
                 }`}
               >
-                ♂ Men (Img 1)
+                Men's Shoes
               </button>
 
               <button
@@ -425,7 +311,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     : 'bg-white text-black border-black'
                 }`}
               >
-                ⚡ Boys (Img 3)
+                Boys' Sneakers
               </button>
 
               <button
@@ -436,7 +322,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     : 'bg-white text-black border-black'
                 }`}
               >
-                🏆 Sports (Img 4)
+                Sports & Cleats
               </button>
             </div>
 
@@ -473,6 +359,17 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }`}
               >
                 📞 Contact & Locations
+              </button>
+
+              <button
+                onClick={() => handleSelectPage('admin')}
+                className={`block w-full text-left py-2 px-3 rounded-xl border-2 ${
+                  currentPage === 'admin'
+                    ? 'bg-red-600 text-white border-black'
+                    : 'bg-black text-amber-400 border-black'
+                }`}
+              >
+                🛡️ Admin Console
               </button>
             </div>
           </div>

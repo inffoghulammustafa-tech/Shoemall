@@ -4,9 +4,10 @@ import { PageType } from '../types';
 
 interface FooterProps {
   onNavigatePage: (page: PageType) => void;
+  logoUrl?: string;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigatePage }) => {
+export const Footer: React.FC<FooterProps> = ({ onNavigatePage, logoUrl = '/assets/logo.png' }) => {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -30,17 +31,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigatePage }) => {
           
           {/* Brand Info */}
           <div className="space-y-4">
-            <div className="flex items-center space-x-2.5">
-              <div className="w-9 h-9 rounded-xl bg-red-600 border-2 border-black flex items-center justify-center">
-                <span className="text-white font-black text-lg">👟</span>
-              </div>
-              <span className="text-2xl font-black text-black font-display">
-                NEON<span className="text-red-600 underline decoration-black decoration-2">KICKS</span>
-              </span>
+            <div className="flex items-center">
+              <img
+                src={logoUrl || '/assets/logo.png'}
+                alt="NEONKICKS Official Logo"
+                className="h-12 sm:h-14 w-auto max-w-[220px] object-contain"
+                referrerPolicy="no-referrer"
+              />
             </div>
 
             <p className="text-black text-xs sm:text-sm font-bold leading-relaxed">
-              Premium footwear hub featuring 74 distinct shoe models organized into dedicated departments for Men (Image 1), Women (Image 2), Boys (Image 3), and Sports (Image 4).
+              Certified footwear flagship featuring 74+ inspected shoe models across Men's, Women's, Boys', and Pro Sports departments with open-parcel Cash on Delivery.
             </p>
 
             <div className="text-xs font-black text-black space-y-2 pt-1">
@@ -58,45 +59,45 @@ export const Footer: React.FC<FooterProps> = ({ onNavigatePage }) => {
           {/* Child Pages & Navigation Links */}
           <div>
             <h4 className="text-red-600 font-black mb-4 tracking-wider text-xs uppercase font-mono">
-              Shoe Sub-Departments
+              Shoe Departments
             </h4>
             <ul className="space-y-2.5 text-xs font-black text-black">
               <li>
                 <button
                   onClick={() => handleNav('women')}
-                  className="hover:text-red-600 transition-colors text-left flex items-center gap-1.5"
+                  className="hover:text-red-600 transition-colors text-left flex items-center gap-1.5 cursor-pointer"
                 >
-                  <span className="text-emerald-700">♀</span> Women's Shoes (Image 2)
+                  <span className="text-emerald-700">→</span> Women's Footwear Collection
                 </button>
               </li>
               <li>
                 <button
                   onClick={() => handleNav('men')}
-                  className="hover:text-red-600 transition-colors text-left flex items-center gap-1.5"
+                  className="hover:text-red-600 transition-colors text-left flex items-center gap-1.5 cursor-pointer"
                 >
-                  <span className="text-red-600">♂</span> Men's Shoes (Image 1)
+                  <span className="text-red-600">→</span> Men's Sneakers & Dress Shoes
                 </button>
               </li>
               <li>
                 <button
                   onClick={() => handleNav('boys')}
-                  className="hover:text-red-600 transition-colors text-left flex items-center gap-1.5"
+                  className="hover:text-red-600 transition-colors text-left flex items-center gap-1.5 cursor-pointer"
                 >
-                  <span className="text-emerald-700">⚡</span> Boys' Shoes (Image 3)
+                  <span className="text-emerald-700">→</span> Boys' & Junior Sneakers
                 </button>
               </li>
               <li>
                 <button
                   onClick={() => handleNav('sports')}
-                  className="hover:text-red-600 transition-colors text-left flex items-center gap-1.5 text-black font-black"
+                  className="hover:text-red-600 transition-colors text-left flex items-center gap-1.5 text-black font-black cursor-pointer"
                 >
-                  <Trophy className="w-3.5 h-3.5 text-red-600" /> Sports Spikes & Cleats (Image 4)
+                  <Trophy className="w-3.5 h-3.5 text-red-600" /> Sports Spikes & Cleats
                 </button>
               </li>
               <li>
                 <button
                   onClick={() => handleNav('all')}
-                  className="hover:text-red-600 transition-colors text-left text-red-600 pt-1"
+                  className="hover:text-red-600 transition-colors text-left text-red-600 pt-1 cursor-pointer"
                 >
                   ← All Footwear Directory Hub
                 </button>
@@ -129,9 +130,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigatePage }) => {
               <li>
                 <button
                   onClick={() => handleNav('contact')}
-                  className="hover:text-red-600 transition-colors text-left flex items-center gap-1.5"
+                  className="hover:text-red-600 transition-colors text-left flex items-center gap-1.5 cursor-pointer"
                 >
                   <Phone className="w-3.5 h-3.5 text-emerald-700" /> Contact & Store Locator
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => handleNav('admin')}
+                  className="hover:text-red-600 transition-colors text-left flex items-center gap-1.5 cursor-pointer"
+                >
+                  <ShieldCheck className="w-3.5 h-3.5 text-red-600" /> Store Admin Console
                 </button>
               </li>
               <li className="flex items-start gap-1.5 pt-2">
@@ -184,16 +193,21 @@ export const Footer: React.FC<FooterProps> = ({ onNavigatePage }) => {
 
         </div>
 
-        {/* Bottom Bar: Copyright & Payment Badges */}
+        {/* Bottom Bar: Copyright & Verified Trust Badges */}
         <div className="pt-8 border-t-2 border-black flex flex-col sm:flex-row items-center justify-between text-xs text-black gap-4 font-black">
-          <p>© 2026 NEONKICKS Store. All Rights Reserved.</p>
-          <div className="flex flex-wrap items-center gap-2 text-black text-xs font-black">
+          <div className="space-y-1 text-center sm:text-left">
+            <p>© 2026 NEONKICKS Official Store. All Rights Reserved.</p>
+            <p className="text-[11px] text-emerald-800 font-bold">
+              256-Bit SSL Encrypted Checkout · ISO 9001 Quality Audited · 7-Day Doorstep Exchange
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-2 text-black text-xs font-black">
             <span className="px-2.5 py-1 rounded-lg bg-yellow-100 border border-black">Visa</span>
             <span className="px-2.5 py-1 rounded-lg bg-yellow-100 border border-black">MasterCard</span>
             <span className="px-2.5 py-1 rounded-lg bg-yellow-100 border border-black">PayPal</span>
             <span className="px-2.5 py-1 rounded-lg bg-emerald-100 border border-emerald-600 text-emerald-800 font-black">EasyPaisa</span>
             <span className="px-2.5 py-1 rounded-lg bg-red-100 border border-red-600 text-red-800 font-black">JazzCash</span>
-            <span className="px-2.5 py-1 rounded-lg bg-black text-white font-black">Cash On Delivery</span>
+            <span className="px-2.5 py-1 rounded-lg bg-black text-white font-black">Open-Parcel COD</span>
           </div>
         </div>
 

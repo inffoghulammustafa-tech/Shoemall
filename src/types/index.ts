@@ -1,7 +1,7 @@
 export type Gender = 'women' | 'men' | 'boys' | 'unisex';
 export type Category = 'fancy' | 'sports' | 'casual' | 'formal';
 export type Currency = 'USD' | 'PKR';
-export type PageType = 'all' | 'women' | 'men' | 'boys' | 'sports' | 'services' | 'about' | 'contact';
+export type PageType = 'all' | 'women' | 'men' | 'boys' | 'sports' | 'services' | 'about' | 'contact' | 'admin';
 
 export interface Product {
   id: string;
@@ -35,6 +35,20 @@ export type FilterCategory = 'all' | 'women' | 'men' | 'boys' | 'fancy' | 'sport
 
 export type SortOption = 'featured' | 'price-asc' | 'price-desc' | 'rating';
 
+export type OrderMode = 'delivery' | 'pickup';
+
+export interface OrderPreference {
+  mode: OrderMode;
+  customerName: string;
+  phone: string;
+  city: string;
+  address: string;
+  landmark?: string;
+  pickupOutlet?: string;
+  pickupTime?: string;
+  savedAt: string;
+}
+
 export interface OrderDetails {
   orderId: string;
   customerName: string;
@@ -43,6 +57,8 @@ export interface OrderDetails {
   address: string;
   city: string;
   country: string;
+  orderMode?: OrderMode;
+  pickupOutlet?: string;
   paymentMethod: 'cod' | 'card' | 'jazzcash' | 'easypaisa' | 'paypal';
   currency: Currency;
   items: CartItem[];
@@ -50,4 +66,32 @@ export interface OrderDetails {
   shipping: number;
   total: number;
   date: string;
+  statusStage?: 0 | 1 | 2 | 3;
+}
+
+export interface HeroSlide {
+  id: string;
+  url: string;
+  alt: string;
+}
+
+export interface ServiceBooking {
+  id: string;
+  serviceName: string;
+  customerName: string;
+  customerPhone: string;
+  notes: string;
+  createdAt: string;
+  status: 'Pending' | 'Completed';
+}
+
+export interface ContactInquiry {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  category: string;
+  message: string;
+  createdAt: string;
+  status: 'New' | 'Resolved';
 }

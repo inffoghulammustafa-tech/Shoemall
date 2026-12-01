@@ -51,9 +51,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigatePage }) => {
         </div>
       </div>
 
-      {/* 4 Stats Cards (Clean floating pills without heavy borders) */}
+      {/* 4 Stats Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-        <div className="bg-white/95 backdrop-blur-md rounded-3xl p-6 shadow-xl text-center transform hover:-translate-y-1 transition-transform">
+        <div className="box-hover-dual-lines bg-white/95 backdrop-blur-md rounded-3xl p-6 shadow-xl text-center transform hover:-translate-y-1 transition-transform">
           <span className="text-3xl sm:text-4xl font-black text-red-600 block mb-1">
             45,000+
           </span>
@@ -63,7 +63,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigatePage }) => {
           <p className="text-xs font-bold text-black/70 mt-1">Across Pakistan & Overseas</p>
         </div>
 
-        <div className="bg-white/95 backdrop-blur-md rounded-3xl p-6 shadow-xl text-center transform hover:-translate-y-1 transition-transform">
+        <div className="box-hover-dual-lines bg-white/95 backdrop-blur-md rounded-3xl p-6 shadow-xl text-center transform hover:-translate-y-1 transition-transform">
           <span className="text-3xl sm:text-4xl font-black text-emerald-700 block mb-1">
             74+
           </span>
@@ -73,7 +73,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigatePage }) => {
           <p className="text-xs font-bold text-black/70 mt-1">Men, Women, Boys & Sports</p>
         </div>
 
-        <div className="bg-white/95 backdrop-blur-md rounded-3xl p-6 shadow-xl text-center transform hover:-translate-y-1 transition-transform">
+        <div className="box-hover-dual-lines bg-white/95 backdrop-blur-md rounded-3xl p-6 shadow-xl text-center transform hover:-translate-y-1 transition-transform">
           <span className="text-3xl sm:text-4xl font-black text-red-600 block mb-1">
             99.4%
           </span>
@@ -83,7 +83,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigatePage }) => {
           <p className="text-xs font-bold text-black/70 mt-1">Verified Customer Reviews</p>
         </div>
 
-        <div className="bg-white/95 backdrop-blur-md rounded-3xl p-6 shadow-xl text-center transform hover:-translate-y-1 transition-transform">
+        <div className="box-hover-dual-lines bg-white/95 backdrop-blur-md rounded-3xl p-6 shadow-xl text-center transform hover:-translate-y-1 transition-transform">
           <span className="text-3xl sm:text-4xl font-black text-emerald-700 block mb-1">
             7 Days
           </span>
@@ -98,7 +98,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigatePage }) => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
         
         {/* Story Box */}
-        <div className="bg-white/95 backdrop-blur-md rounded-3xl p-8 sm:p-10 shadow-2xl flex flex-col justify-between">
+        <div className="box-hover-dual-lines bg-white/95 backdrop-blur-md rounded-3xl p-8 sm:p-10 shadow-2xl flex flex-col justify-between hover:-translate-y-1">
           <div>
             <div className="flex items-center gap-2 mb-4">
               <span className="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-black shadow-md">
@@ -134,7 +134,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigatePage }) => {
         </div>
 
         {/* Quality Standards Box */}
-        <div className="bg-white/95 backdrop-blur-md rounded-3xl p-8 sm:p-10 shadow-2xl flex flex-col justify-between">
+        <div className="box-hover-dual-lines bg-white/95 backdrop-blur-md rounded-3xl p-8 sm:p-10 shadow-2xl flex flex-col justify-between hover:-translate-y-1">
           <div>
             <div className="flex items-center gap-2 mb-4">
               <span className="w-10 h-10 rounded-2xl bg-red-600 text-white flex items-center justify-center font-black shadow-md">
@@ -193,7 +193,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigatePage }) => {
       </div>
 
       {/* Call to action bar */}
-      <div className="bg-red-600 rounded-3xl p-8 sm:p-10 text-center text-white shadow-2xl">
+      <div className="box-hover-dual-lines box-hover-dual-lines-red bg-red-600 rounded-3xl p-8 sm:p-10 text-center text-white shadow-2xl hover:-translate-y-1">
         <h3 className="text-2xl sm:text-3xl font-black">
           READY TO EXPERIENCE REALISTIC HIGH-PERFORMANCE FOOTWEAR?
         </h3>

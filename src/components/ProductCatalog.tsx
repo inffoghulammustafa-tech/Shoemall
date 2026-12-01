@@ -90,34 +90,34 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button
               onClick={() => onNavigatePage('women')}
-              className="px-6 py-3 rounded-full font-black bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center space-x-2 text-xs sm:text-sm"
+              className="px-6 py-3 rounded-full font-black bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center space-x-2 text-xs sm:text-sm cursor-pointer"
             >
-              <span>Women's Page (Img 2)</span>
+              <span>Women's Footwear</span>
               <span className="text-[11px] opacity-80 font-mono">({womenCount})</span>
             </button>
 
             <button
               onClick={() => onNavigatePage('men')}
-              className="px-6 py-3 rounded-full font-black bg-red-600 hover:bg-red-700 text-white shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center space-x-2 text-xs sm:text-sm"
+              className="px-6 py-3 rounded-full font-black bg-red-600 hover:bg-red-700 text-white shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center space-x-2 text-xs sm:text-sm cursor-pointer"
             >
-              <span>Men's Page (Img 1)</span>
+              <span>Men's Footwear</span>
               <span className="text-[11px] opacity-80 font-mono">({menCount})</span>
             </button>
 
             <button
               onClick={() => onNavigatePage('boys')}
-              className="px-6 py-3 rounded-full font-black bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center space-x-2 text-xs sm:text-sm"
+              className="px-6 py-3 rounded-full font-black bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center space-x-2 text-xs sm:text-sm cursor-pointer"
             >
-              <span>Boys' Page (Img 3)</span>
+              <span>Boys' Sneakers</span>
               <span className="text-[11px] opacity-80 font-mono">({boysCount})</span>
             </button>
 
             <button
               onClick={() => onNavigatePage('sports')}
-              className="px-6 py-3 rounded-full font-black bg-red-600 hover:bg-red-700 text-white shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center space-x-2 text-xs sm:text-sm"
+              className="px-6 py-3 rounded-full font-black bg-red-600 hover:bg-red-700 text-white shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center space-x-2 text-xs sm:text-sm cursor-pointer"
             >
               <Trophy className="w-4 h-4 text-yellow-300" />
-              <span>Sports Page (Cleats & Gear)</span>
+              <span>Sports Cleats & Gear</span>
               <span className="text-[11px] opacity-80 font-mono">({sportsCount})</span>
             </button>
           </div>

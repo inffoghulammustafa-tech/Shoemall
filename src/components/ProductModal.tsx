@@ -73,13 +73,8 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 <span className="text-[10px] font-mono font-black px-2 py-0.5 rounded bg-black text-white capitalize">
                   {product.gender}
                 </span>
-                {product.fromImage && (
-                  <span className="text-[10px] font-mono font-black px-2 py-0.5 rounded bg-white text-black border border-black">
-                    Img {product.fromImage}
-                  </span>
-                )}
                 <span className="text-[9px] font-mono font-black px-1.5 py-0.5 rounded bg-emerald-600 text-white">
-                  {showCrop ? 'Sheet Tile' : 'Full HD 800px'}
+                  {showCrop ? 'Sheet Tile' : 'Studio HD'}
                 </span>
               </div>
 
@@ -272,14 +267,18 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 </button>
               </div>
 
-              {/* Trust badge */}
-              <div className="mt-3 flex items-center justify-center gap-4 text-xs text-black font-black font-mono">
+              {/* Verified Trust Strip */}
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-3 text-[11px] text-black font-black font-mono">
                 <span className="flex items-center gap-1">
-                  <ShieldCheck className="w-4 h-4 text-emerald-700" /> Authentic Footwear
+                  <ShieldCheck className="w-4 h-4 text-emerald-700" /> 18-Point QC Checked
                 </span>
                 <span>·</span>
                 <span className="flex items-center gap-1">
-                  <Truck className="w-4 h-4 text-red-600" /> Express Delivery
+                  <Truck className="w-4 h-4 text-red-600" /> Open-Parcel COD
+                </span>
+                <span>·</span>
+                <span className="flex items-center gap-1">
+                  <RefreshCw className="w-3.5 h-3.5 text-emerald-700" /> 7-Day Exchange
                 </span>
               </div>
             </div>

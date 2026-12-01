@@ -48,15 +48,15 @@ export const PromoBanner: React.FC<PromoBannerProps> = ({ currency }) => {
           </div>
 
           <h3 className="text-2xl sm:text-3xl font-black text-black font-display">
-            EXCLUSIVE FOOTWEAR DEALS // <span className="text-red-600">DUAL CURRENCY</span>
+            Verified Footwear Deals · <span className="text-red-600">Dual Currency</span>
           </h3>
 
           <p className="text-black text-xs sm:text-sm font-bold">
             Active currency:{' '}
             <span className={currency === 'PKR' ? 'text-red-600 font-black' : 'text-emerald-700 font-black'}>
-              {currency === 'PKR' ? 'PKR (Pakistani Rupees - 1 USD = 280 PKR)' : 'USD (US Dollars)'}
+              {currency === 'PKR' ? 'PKR (Pakistani Rupees · 1 USD = 280 PKR)' : 'USD (US Dollars)'}
             </span>
-            {' '}· 7-Day Doorstep Replacement Guarantee on all models!
+            {' '}· Open-Parcel COD & 7-Day Doorstep Exchange Guarantee
           </p>
         </div>
 

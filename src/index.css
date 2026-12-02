@@ -47,18 +47,24 @@
   position: relative;
 }
 
-/* Clean borderless realistic styling */
+/* Stylish Golden & Blue Framed Shoe Cards */
 .realistic-shoe-card {
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 2.5px solid #1e3a8a;
+  box-shadow: 0 0 0 2.5px #fbbf24, 0 14px 32px rgba(30, 58, 138, 0.14);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease;
 }
 
 .realistic-shoe-card:hover {
   transform: translateY(-8px);
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 3.5px #f59e0b, 0 24px 48px rgba(30, 58, 138, 0.26);
 }
 
 .realistic-shoe-card:hover .shoe-real-image {
-  transform: scale(1.1) translateY(-6px);
-  filter: drop-shadow(0 28px 36px rgba(30, 58, 138, 0.38));
+  transform: scale(1.08) translateY(-4px);
+  filter: drop-shadow(0 24px 32px rgba(30, 58, 138, 0.35));
 }
 
 /* Golden and Blue Gradient Boxes */

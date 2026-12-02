@@ -41,10 +41,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   return (
     <div
       onClick={() => onQuickView(product)}
-      className="realistic-shoe-card relative flex flex-col justify-between group cursor-pointer p-3 sm:p-4 rounded-3xl transition-all duration-300 hover:bg-blue-900/[0.04]"
+      className="realistic-shoe-card relative flex flex-col justify-between group cursor-pointer p-4 sm:p-5 rounded-[28px] bg-gradient-to-b from-white via-[#fffdf7] to-blue-50/70 overflow-hidden"
     >
-      {/* Product Image Area - Frameless, Realistic Floating Shoe, Extra Big Size */}
-      <div className="relative w-full h-72 sm:h-84 flex items-center justify-center overflow-visible">
+      {/* Stylish Top Golden & Blue Accent Bar */}
+      <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-blue-900 via-amber-400 to-blue-900" />
+
+      {/* Product Image Area - Clean Open Stage Inside Framed Card */}
+      <div className="relative w-full h-72 sm:h-84 flex items-center justify-center overflow-hidden rounded-2xl border border-amber-400/50 bg-gradient-to-b from-amber-50/40 via-white/80 to-blue-50/40 mt-1">
         
         {/* Soft Radial Ground Shadow for Hyper-Realistic 3D Footwear Depth */}
         <div className="absolute bottom-2 w-3/4 h-8 bg-blue-950/20 rounded-full blur-xl group-hover:scale-95 group-hover:opacity-40 transition-all duration-300 pointer-events-none" />
@@ -117,8 +120,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         </div>
       </div>
 
-      {/* Realistic Product Details (Clean, Borderless, Bold Black & Red) */}
-      <div className="pt-3 px-1 flex-1 flex flex-col justify-between">
+      {/* Realistic Product Details */}
+      <div className="pt-4 px-1 flex-1 flex flex-col justify-between">
         <div>
           {/* Subcategory & Rating */}
           <div className="flex items-center justify-between text-xs mb-1 font-mono">
@@ -143,14 +146,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </p>
 
           {/* Sizes Indicator */}
-          <div className="mt-1.5 flex items-center gap-1.5 text-[11px] text-black font-black font-mono">
+          <div className="mt-2 inline-flex items-center gap-1.5 text-[11px] text-black font-black font-mono px-2.5 py-0.5 rounded-md bg-amber-50 border border-blue-900/20">
             <span>Sizes:</span>
             <span className="text-red-600">EU {product.sizes[0]}–{product.sizes[product.sizes.length - 1]}</span>
           </div>
         </div>
 
         {/* Price & Add to Cart Baseline */}
-        <div className="mt-4 pt-2.5 border-t border-blue-900/15 flex items-center justify-between gap-2">
+        <div className="mt-4 pt-3 border-t-2 border-dashed border-blue-900/20 flex items-center justify-between gap-2">
           <div>
             <span className="text-[10px] text-black/80 block uppercase font-black tracking-wider">
               Price

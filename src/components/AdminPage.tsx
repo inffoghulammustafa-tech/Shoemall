@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   LayoutDashboard,
   Package,
@@ -16,7 +16,14 @@ import {
   ArrowLeft,
   DollarSign,
   AlertCircle,
+  User,
+  KeyRound,
+  Eye,
+  EyeOff,
+  ShieldCheck,
+  Clock,
 } from 'lucide-react';
+import { verifyAdminCredentials } from '../lib/adminAuth';
 import {
   Product,
   Currency,
@@ -78,10 +85,20 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   onRemoveHeroSlide,
   onResetHeroSlides,
 }) => {
+  const MAX_ATTEMPTS = 5;
+  const LOCKOUT_SECONDS = 30;
+  const IDLE_LOCK_MS = 15 * 60 * 1000;
+
   const [activeTab, setActiveTab] = useState<AdminTab>('orders');
-  const [isLocked, setIsLocked] = useState(false);
-  const [pinInput, setPinInput] = useState('');
-  const [pinError, setPinError] = useState('');
+  const [isLocked, setIsLocked] = useState(true);
+  const [usernameInput, setUsernameInput] = useState('');
+  const [passwordInput, setPasswordInput] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [capsLockOn, setCapsLockOn] = useState(false);
+  const [isVerifying, setIsVerifying] = useState(false);
+  const [failedAttempts, setFailedAttempts] = useState(0);
+  const [cooldownSeconds, setCooldownSeconds] = useState(0);
+  const [authError, setAuthError] = useState('');
 
   // Inventory search & filters
   const [invSearch, setInvSearch] = useState('');
@@ -104,54 +121,220 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   const [slideUrl, setSlideUrl] = useState('');
   const [slideAlt, setSlideAlt] = useState('');
 
-  const handleUnlock = (e: React.FormEvent) => {
+  useEffect(() => {
+    if (cooldownSeconds <= 0) return;
+    const timer = window.setInterval(() => {
+      setCooldownSeconds((prev) => {
+        if (prev <= 1) {
+          setFailedAttempts(0);
+          setAuthError('');
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [cooldownSeconds]);
+
+  useEffect(() => {
+    if (isLocked) return;
+    let idleTimer: number;
+    const resetIdleTimer = () => {
+      window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(() => {
+        setIsLocked(true);
+        setUsernameInput('');
+        setPasswordInput('');
+      }, IDLE_LOCK_MS);
+    };
+    const events: (keyof WindowEventMap)[] = ['mousemove', 'keydown', 'click', 'scroll'];
+    events.forEach((evt) => window.addEventListener(evt, resetIdleTimer));
+    resetIdleTimer();
+    return () => {
+      window.clearTimeout(idleTimer);
+      events.forEach((evt) => window.removeEventListener(evt, resetIdleTimer));
+    };
+  }, [isLocked, IDLE_LOCK_MS]);
+
+  const handleLockConsole = () => {
+    setIsLocked(true);
+    setUsernameInput('');
+    setPasswordInput('');
+    setShowPassword(false);
+    setAuthError('');
+  };
+
+  const handleUnlock = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (pinInput.trim() === 'admin123') {
+    if (cooldownSeconds > 0 || isVerifying) return;
+
+    const cleanUser = usernameInput.trim();
+    if (!cleanUser || !passwordInput) {
+      setAuthError('Please enter both admin username and lock code.');
+      return;
+    }
+
+    setIsVerifying(true);
+    setAuthError('');
+
+    const isValid = await verifyAdminCredentials(cleanUser, passwordInput);
+    setIsVerifying(false);
+
+    if (isValid) {
       setIsLocked(false);
-      setPinInput('');
-      setPinError('');
+      setUsernameInput('');
+      setPasswordInput('');
+      setShowPassword(false);
+      setFailedAttempts(0);
+      setCooldownSeconds(0);
+      setAuthError('');
     } else {
-      setPinError('Incorrect PIN. Use admin123 to unlock.');
+      const nextAttempts = failedAttempts + 1;
+      setFailedAttempts(nextAttempts);
+      setPasswordInput('');
+      if (nextAttempts >= MAX_ATTEMPTS) {
+        setCooldownSeconds(LOCKOUT_SECONDS);
+        setAuthError(
+          `Security lock triggered after ${MAX_ATTEMPTS} failed attempts. Wait ${LOCKOUT_SECONDS}s.`
+        );
+      } else {
+        const remaining = MAX_ATTEMPTS - nextAttempts;
+        setAuthError(
+          `Invalid username or lock code. ${remaining} ${
+            remaining === 1 ? 'attempt' : 'attempts'
+          } remaining.`
+        );
+      }
     }
   };
 
   if (isLocked) {
     return (
       <div className="pt-28 pb-20 px-4 max-w-md mx-auto">
-        <div className="bg-white rounded-3xl border-2 border-blue-800 shadow-2xl p-8 text-center space-y-5">
-          <div className="w-14 h-14 rounded-2xl bg-[#fed828] border-2 border-blue-900 text-red-600 mx-auto flex items-center justify-center">
-            <Lock className="w-7 h-7" />
-          </div>
-          <div>
-            <h1 className="text-2xl font-black text-black font-display">
-              Admin Console Locked
+        <div className="bg-white rounded-3xl border-4 border-blue-900 shadow-2xl overflow-hidden">
+          {/* Strong Royal Blue & Gold Security Header */}
+          <div className="bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 px-6 py-7 text-center border-b-4 border-amber-400">
+            <div className="w-16 h-16 rounded-2xl bg-[#fed828] border-2 border-white text-red-600 mx-auto flex items-center justify-center shadow-lg mb-3">
+              <ShieldCheck className="w-8 h-8" />
+            </div>
+            <p className="text-[11px] font-black uppercase tracking-[0.2em] text-white/90">
+              VELTRIX ADMIN GATE
+            </p>
+            <h1 className="text-2xl font-black text-white font-display mt-1">
+              Authorized Access Only
             </h1>
-            <p className="text-xs font-bold text-black/75 mt-1">
-              Enter your store admin PIN to continue (default PIN: <span className="font-mono text-red-600">admin123</span>).
+            <p className="text-xs font-bold text-white/80 mt-1">
+              Verify your store credentials to unlock the Admin Console.
             </p>
           </div>
-          <form onSubmit={handleUnlock} className="space-y-3 text-left">
-            <input
-              type="password"
-              value={pinInput}
-              onChange={(e) => setPinInput(e.target.value)}
-              placeholder="Enter PIN (admin123)"
-              className="w-full px-4 py-3 rounded-xl bg-amber-50 border-2 border-blue-800/30 text-sm font-black text-black placeholder:text-black/50 focus:bg-white focus:border-blue-700 focus:outline-none"
-            />
-            {pinError && (
-              <p className="text-xs font-bold text-red-600 flex items-center gap-1">
-                <AlertCircle className="w-3.5 h-3.5" />
-                <span>{pinError}</span>
-              </p>
-            )}
-            <button
-              type="submit"
-              className="btn-golden-red w-full py-3 rounded-xl text-sm font-black flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <Unlock className="w-4 h-4" />
-              <span>Unlock Admin Panel</span>
-            </button>
-          </form>
+
+          <div className="p-6 sm:p-7 space-y-5">
+            <form onSubmit={handleUnlock} className="space-y-4 text-left" noValidate>
+              <div>
+                <label
+                  htmlFor="admin-username"
+                  className="block text-xs font-black uppercase tracking-wider text-black mb-1.5"
+                >
+                  Admin Username
+                </label>
+                <div className="relative">
+                  <User className="w-4 h-4 text-black/60 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    id="admin-username"
+                    type="text"
+                    autoComplete="username"
+                    disabled={cooldownSeconds > 0 || isVerifying}
+                    value={usernameInput}
+                    onChange={(e) => setUsernameInput(e.target.value)}
+                    placeholder="Enter admin username"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl bg-amber-50 border-2 border-blue-900/30 text-sm font-black text-black placeholder:text-black/45 focus:bg-white focus:border-blue-800 focus:outline-none disabled:opacity-60"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="admin-lock-code"
+                  className="block text-xs font-black uppercase tracking-wider text-black mb-1.5"
+                >
+                  Admin Lock Code
+                </label>
+                <div className="relative">
+                  <KeyRound className="w-4 h-4 text-black/60 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    id="admin-lock-code"
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete="current-password"
+                    disabled={cooldownSeconds > 0 || isVerifying}
+                    value={passwordInput}
+                    onChange={(e) => setPasswordInput(e.target.value)}
+                    onKeyUp={(e) => setCapsLockOn(e.getModifierState('CapsLock'))}
+                    placeholder="Enter admin lock code"
+                    className="w-full pl-10 pr-11 py-3 rounded-xl bg-amber-50 border-2 border-blue-900/30 text-sm font-black text-black placeholder:text-black/45 focus:bg-white focus:border-blue-800 focus:outline-none disabled:opacity-60"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    aria-label={showPassword ? 'Hide lock code' : 'Show lock code'}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-black/65 hover:text-red-600 p-1 cursor-pointer"
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+                {capsLockOn && (
+                  <p className="text-[11px] font-black text-red-600 mt-1">
+                    Caps Lock is ON
+                  </p>
+                )}
+              </div>
+
+              {cooldownSeconds > 0 && (
+                <div className="p-3 rounded-xl bg-amber-100 border-2 border-red-600 text-xs font-black text-red-600 flex items-center gap-2">
+                  <Clock className="w-4 h-4 shrink-0" />
+                  <span>Too many failed attempts. Try again in {cooldownSeconds}s.</span>
+                </div>
+              )}
+
+              {authError && cooldownSeconds === 0 && (
+                <div className="p-3 rounded-xl bg-red-50 border-2 border-red-600 text-xs font-black text-red-600 flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{authError}</span>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={cooldownSeconds > 0 || isVerifying}
+                className="btn-golden-red w-full py-3.5 rounded-xl text-sm font-black flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
+              >
+                {isVerifying ? (
+                  <>
+                    <Lock className="w-4 h-4 animate-pulse" />
+                    <span>Verifying Credentials...</span>
+                  </>
+                ) : (
+                  <>
+                    <Unlock className="w-4 h-4" />
+                    <span>Unlock Admin Panel</span>
+                  </>
+                )}
+              </button>
+            </form>
+
+            <div className="pt-3 border-t-2 border-blue-900/10 flex items-center justify-between gap-2">
+              <span className="text-[11px] font-black text-black/65">
+                Auto-locks on exit &amp; new tabs
+              </span>
+              <button
+                type="button"
+                onClick={() => onNavigatePage('all')}
+                className="inline-flex items-center gap-1 text-xs font-black text-red-600 hover:underline cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Storefront</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     );
@@ -264,7 +447,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={() => setIsLocked(true)}
+            onClick={handleLockConsole}
             className="px-4 py-2.5 rounded-xl bg-[#fed828] border-2 border-blue-900 hover:bg-amber-300 text-xs font-black text-black flex items-center gap-1.5 shadow-sm cursor-pointer transition-colors"
           >
             <Lock className="w-3.5 h-3.5 text-red-600" />

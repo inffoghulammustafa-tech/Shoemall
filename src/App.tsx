@@ -31,6 +31,14 @@ import { WishlistDrawer } from './components/WishlistDrawer';
 import { CheckoutModal } from './components/CheckoutModal';
 import { Footer } from './components/Footer';
 import { FloatingActionButtons } from './components/FloatingActionButtons';
+import {
+  syncOrderToSupabase,
+  syncOrderStageToSupabase,
+  syncBookingToSupabase,
+  syncBookingStatusToSupabase,
+  syncInquiryToSupabase,
+  syncInquiryStatusToSupabase,
+} from './lib/supabase/storeSync';
 
 const readStorage = <T,>(key: string, fallback: T): T => {
   try {
@@ -41,9 +49,24 @@ const readStorage = <T,>(key: string, fallback: T): T => {
   }
 };
 
+const getPageFromPath = (pathname: string): PageType => {
+  const clean = pathname.replace(/\/+$/, '').toLowerCase();
+  if (clean === '/admin') return 'admin';
+  if (clean === '/women') return 'women';
+  if (clean === '/men') return 'men';
+  if (clean === '/boys') return 'boys';
+  if (clean === '/sports') return 'sports';
+  if (clean === '/services') return 'services';
+  if (clean === '/about') return 'about';
+  if (clean === '/contact') return 'contact';
+  return 'all';
+};
+
 export const App: React.FC = () => {
   const [currency, setCurrency] = useState<Currency>('USD');
-  const [currentPage, setCurrentPage] = useState<PageType>('all');
+  const [currentPage, setCurrentPage] = useState<PageType>(() =>
+    typeof window !== 'undefined' ? getPageFromPath(window.location.pathname) : 'all'
+  );
   const [catalogProducts, setCatalogProducts] = useState<Product[]>(() =>
     readStorage<Product[]>('neonkicks_products', defaultProducts)
   );
@@ -141,12 +164,20 @@ export const App: React.FC = () => {
   }, [contactInquiries]);
 
   useEffect(() => {
-    if (orderPreference) return;
+    const handlePopState = () => {
+      setCurrentPage(getPageFromPath(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
+    if (orderPreference || currentPage === 'admin') return;
     const timer = window.setTimeout(() => {
       setIsOrderNotificationOpen(true);
     }, 900);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [orderPreference, currentPage]);
 
   const showToast = (message: string, type: 'cyan' | 'crimson' = 'cyan') => {
     setToast({ message, type });
@@ -155,6 +186,13 @@ export const App: React.FC = () => {
 
   const handleNavigatePage = (page: PageType) => {
     setCurrentPage(page);
+    if (page === 'admin') {
+      setIsOrderNotificationOpen(false);
+    }
+    const nextPath = page === 'all' ? '/' : `/${page}`;
+    if (typeof window !== 'undefined' && window.location.pathname !== nextPath) {
+      window.history.pushState({ page }, '', nextPath);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -258,8 +296,10 @@ export const App: React.FC = () => {
   };
 
   const handleOrderComplete = (order: OrderDetails) => {
+    const newOrder: OrderDetails = { ...order, statusStage: 1 };
     setCart([]);
-    setSavedOrders((prev) => [{ ...order, statusStage: 1 }, ...prev]);
+    setSavedOrders((prev) => [newOrder, ...prev]);
+    void syncOrderToSupabase(newOrder);
     showToast(`Order ${order.orderId} confirmed & ready to track!`, 'cyan');
   };
 
@@ -289,6 +329,7 @@ export const App: React.FC = () => {
     setSavedOrders((prev) =>
       prev.map((o) => (o.orderId === orderId ? { ...o, statusStage: stage } : o))
     );
+    void syncOrderStageToSupabase(orderId, stage);
     showToast(`Updated ${orderId} dispatch status`, 'cyan');
   };
 
@@ -302,16 +343,18 @@ export const App: React.FC = () => {
       status: 'Pending',
     };
     setServiceBookings((prev) => [newBooking, ...prev]);
+    void syncBookingToSupabase(newBooking);
     showToast('Service appointment logged in Admin Console!', 'cyan');
   };
 
   const handleToggleBookingStatus = (bookingId: string) => {
     setServiceBookings((prev) =>
-      prev.map((b) =>
-        b.id === bookingId
-          ? { ...b, status: b.status === 'Pending' ? 'Completed' : 'Pending' }
-          : b
-      )
+      prev.map((b) => {
+        if (b.id !== bookingId) return b;
+        const nextStatus = b.status === 'Pending' ? 'Completed' : 'Pending';
+        void syncBookingStatusToSupabase(bookingId, nextStatus);
+        return { ...b, status: nextStatus };
+      })
     );
   };
 
@@ -325,16 +368,18 @@ export const App: React.FC = () => {
       status: 'New',
     };
     setContactInquiries((prev) => [newInquiry, ...prev]);
+    void syncInquiryToSupabase(newInquiry);
     showToast('Message received by Support & Admin Desk!', 'cyan');
   };
 
   const handleToggleInquiryStatus = (inquiryId: string) => {
     setContactInquiries((prev) =>
-      prev.map((m) =>
-        m.id === inquiryId
-          ? { ...m, status: m.status === 'New' ? 'Resolved' : 'New' }
-          : m
-      )
+      prev.map((m) => {
+        if (m.id !== inquiryId) return m;
+        const nextStatus = m.status === 'New' ? 'Resolved' : 'New';
+        void syncInquiryStatusToSupabase(inquiryId, nextStatus);
+        return { ...m, status: nextStatus };
+      })
     );
   };
 

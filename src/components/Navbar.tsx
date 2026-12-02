@@ -139,8 +139,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             <span>Contact</span>
           </button>
 
-          <button
-            onClick={() => handleSelectPage('admin')}
+          <a
+            href="/admin"
+            onClick={(e) => {
+              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                e.preventDefault();
+                handleSelectPage('admin');
+              }
+            }}
             className={`px-2 xl:px-2.5 py-1 rounded-lg transition-all whitespace-nowrap shrink-0 flex items-center space-x-1 border-2 cursor-pointer ${
               currentPage === 'admin'
                 ? 'bg-blue-950 text-white border-white shadow-md'
@@ -149,7 +155,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <Shield className="w-3 h-3 text-red-500" />
             <span>Admin</span>
-          </button>
+          </a>
         </nav>
 
         {/* Zone 3: Actions & Controls (Fits cleanly on 320px+ mobile & fullscreen) */}
@@ -377,8 +383,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                 📞 Contact &amp; Locations
               </button>
 
-              <button
-                onClick={() => handleSelectPage('admin')}
+              <a
+                href="/admin"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    handleSelectPage('admin');
+                  }
+                }}
                 className={`block w-full text-left py-2.5 px-3.5 rounded-xl border-2 cursor-pointer ${
                   currentPage === 'admin'
                     ? 'bg-red-600 text-white border-blue-950 shadow'
@@ -386,7 +398,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }`}
               >
                 🛡️ Admin Console
-              </button>
+              </a>
             </div>
           </div>
 

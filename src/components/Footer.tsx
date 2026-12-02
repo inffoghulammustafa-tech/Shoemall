@@ -136,12 +136,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigatePage, logoUrl = '/asse
                 </button>
               </li>
               <li>
-                <button
-                  onClick={() => handleNav('admin')}
+                <a
+                  href="/admin"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                      e.preventDefault();
+                      handleNav('admin');
+                    }
+                  }}
                   className="hover:text-red-500 transition-colors text-left flex items-center gap-1.5 cursor-pointer"
                 >
                   <ShieldCheck className="w-3.5 h-3.5 text-red-500" /> Store Admin Console
-                </button>
+                </a>
               </li>
               <li className="flex items-start gap-1.5 pt-2">
                 <Truck className="w-3.5 h-3.5 text-red-500 mt-0.5 shrink-0" />

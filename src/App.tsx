@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { products as defaultProducts } from './data/products';
 import {
   Product,
@@ -49,24 +49,34 @@ const readStorage = <T,>(key: string, fallback: T): T => {
   }
 };
 
-const getPageFromPath = (pathname: string): PageType => {
-  const clean = pathname.replace(/\/+$/, '').toLowerCase();
-  if (clean === '/admin') return 'admin';
-  if (clean === '/women') return 'women';
-  if (clean === '/men') return 'men';
-  if (clean === '/boys') return 'boys';
-  if (clean === '/sports') return 'sports';
-  if (clean === '/services') return 'services';
-  if (clean === '/about') return 'about';
-  if (clean === '/contact') return 'contact';
+const normalizeRouteToken = (raw: string): PageType | null => {
+  const clean = raw.replace(/^#?\/+|\/+$/g, '').toLowerCase();
+  if (clean === 'admin') return 'admin';
+  if (clean === 'women') return 'women';
+  if (clean === 'men') return 'men';
+  if (clean === 'boys') return 'boys';
+  if (clean === 'sports') return 'sports';
+  if (clean === 'services') return 'services';
+  if (clean === 'about') return 'about';
+  if (clean === 'contact') return 'contact';
+  return null;
+};
+
+const getPageFromLocation = (): PageType => {
+  if (typeof window === 'undefined') return 'all';
+  const fromPath = normalizeRouteToken(window.location.pathname);
+  if (fromPath) return fromPath;
+  const fromHash = normalizeRouteToken(window.location.hash);
+  if (fromHash) return fromHash;
+  const params = new URLSearchParams(window.location.search);
+  const fromQuery = normalizeRouteToken(params.get('page') || '');
+  if (fromQuery) return fromQuery;
   return 'all';
 };
 
 export const App: React.FC = () => {
   const [currency, setCurrency] = useState<Currency>('USD');
-  const [currentPage, setCurrentPage] = useState<PageType>(() =>
-    typeof window !== 'undefined' ? getPageFromPath(window.location.pathname) : 'all'
-  );
+  const [currentPage, setCurrentPage] = useState<PageType>(() => getPageFromLocation());
   const [catalogProducts, setCatalogProducts] = useState<Product[]>(() =>
     readStorage<Product[]>('neonkicks_products', defaultProducts)
   );
@@ -96,6 +106,7 @@ export const App: React.FC = () => {
     }
   });
   const [isOrderNotificationOpen, setIsOrderNotificationOpen] = useState(false);
+  const hasTriggeredOrderCardRef = useRef(false);
   const [savedOrders, setSavedOrders] = useState<OrderDetails[]>(() =>
     readStorage<OrderDetails[]>('neonkicks_orders', [])
   );
@@ -164,16 +175,41 @@ export const App: React.FC = () => {
   }, [contactInquiries]);
 
   useEffect(() => {
-    const handlePopState = () => {
-      setCurrentPage(getPageFromPath(window.location.pathname));
+    const syncRoute = () => {
+      setCurrentPage(getPageFromLocation());
     };
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
+    };
   }, []);
 
   useEffect(() => {
-    if (orderPreference || currentPage === 'admin') return;
+    let alreadySeen = false;
+    try {
+      alreadySeen = localStorage.getItem('veltri_order_card_seen') === 'true';
+    } catch {
+      alreadySeen = false;
+    }
+
+    if (
+      hasTriggeredOrderCardRef.current ||
+      orderPreference ||
+      currentPage === 'admin' ||
+      alreadySeen
+    ) {
+      return;
+    }
+
     const timer = window.setTimeout(() => {
+      hasTriggeredOrderCardRef.current = true;
+      try {
+        localStorage.setItem('veltri_order_card_seen', 'true');
+      } catch {
+        // safe fallback
+      }
       setIsOrderNotificationOpen(true);
     }, 900);
     return () => window.clearTimeout(timer);
@@ -279,11 +315,23 @@ export const App: React.FC = () => {
     });
   };
 
+  const handleCloseOrderNotification = () => {
+    hasTriggeredOrderCardRef.current = true;
+    setIsOrderNotificationOpen(false);
+    try {
+      localStorage.setItem('veltri_order_card_seen', 'true');
+    } catch {
+      // safe fallback
+    }
+  };
+
   const handleSaveOrderPreference = (pref: OrderPreference) => {
+    hasTriggeredOrderCardRef.current = true;
     setOrderPreference(pref);
     setIsOrderNotificationOpen(false);
     try {
       localStorage.setItem('veltri_order_preference', JSON.stringify(pref));
+      localStorage.setItem('veltri_order_card_seen', 'true');
     } catch {
       // safe fallback
     }
@@ -569,7 +617,7 @@ export const App: React.FC = () => {
       {/* Order Preference Notification Popup (auto-removes when filled or dismissed) */}
       <OrderPreferenceCard
         isOpen={isOrderNotificationOpen}
-        onClose={() => setIsOrderNotificationOpen(false)}
+        onClose={handleCloseOrderNotification}
         savedPreference={orderPreference}
         onSavePreference={handleSaveOrderPreference}
       />

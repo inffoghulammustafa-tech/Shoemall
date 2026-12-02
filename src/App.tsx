@@ -542,10 +542,10 @@ export const App: React.FC = () => {
       {/* Floating Toast Notification */}
       {toast && (
         <div
-          className={`fixed bottom-24 right-6 z-50 px-4 py-3 rounded-full text-xs font-black shadow-2xl flex items-center space-x-2 animate-in slide-in-from-bottom duration-200 ${
+          className={`fixed bottom-24 right-6 z-50 px-4 py-3 rounded-full text-xs font-black shadow-2xl flex items-center space-x-2 animate-in slide-in-from-bottom duration-200 border-2 ${
             toast.type === 'crimson'
-              ? 'bg-red-600 text-white shadow-lg'
-              : 'bg-emerald-600 text-white shadow-lg'
+              ? 'bg-[#fed828] border-blue-900 text-red-600 shadow-lg'
+              : 'bg-blue-700 border-amber-400 text-white shadow-lg'
           }`}
         >
           <span>👟</span>

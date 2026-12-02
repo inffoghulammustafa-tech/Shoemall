@@ -75,15 +75,15 @@ export const Hero: React.FC<HeroProps> = ({
   return (
     <section
       id="hero"
-      className="relative min-h-[88vh] flex items-center overflow-hidden pt-28 pb-16 bg-gradient-to-br from-neutral-950 via-[#121622] to-black"
+      className="relative min-h-[88vh] flex items-center overflow-hidden pt-28 pb-16 bg-gradient-to-br from-[#0a1d56] via-[#133899] to-[#1e40af]"
     >
-      {/* Subtle Ambient Studio Lighting Behind Hero Split */}
+      {/* Subtle Ambient Golden & Blue Lighting Behind Hero Split */}
       <div
-        className="absolute -top-24 left-1/4 w-[520px] h-[520px] rounded-full bg-red-600/10 blur-[120px] pointer-events-none"
+        className="absolute -top-24 left-1/4 w-[520px] h-[520px] rounded-full bg-amber-400/20 blur-[120px] pointer-events-none"
         aria-hidden="true"
       />
       <div
-        className="absolute -bottom-24 right-1/4 w-[520px] h-[520px] rounded-full bg-amber-500/10 blur-[120px] pointer-events-none"
+        className="absolute -bottom-24 right-1/4 w-[520px] h-[520px] rounded-full bg-sky-400/20 blur-[120px] pointer-events-none"
         aria-hidden="true"
       />
 
@@ -92,68 +92,68 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
           {/* Left Column: Primary Headline & Department Navigation */}
           <div className="lg:col-span-6 xl:col-span-7 text-center lg:text-left">
-            <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-white text-xs font-black mb-5 shadow-sm border border-white/20">
-              <Zap className="w-4 h-4 text-red-400" />
+            <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-blue-950/75 backdrop-blur-md text-white text-xs font-black mb-5 shadow-sm border border-amber-400/60">
+              <Zap className="w-4 h-4 text-red-500" />
               <span className="tracking-wide">
-                PREMIUM FOOTWEAR FOR MEN, WOMEN, BOYS & SPORTS
+                PREMIUM FOOTWEAR FOR MEN, WOMEN, BOYS &amp; SPORTS
               </span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl xl:text-6xl font-black tracking-tight text-white mb-5 leading-[1.08] font-display">
-              REALISTIC COMFORT & <br />
-              <span className="text-red-500 underline decoration-emerald-500 decoration-6 underline-offset-8">
+              REALISTIC COMFORT &amp; <br />
+              <span className="text-red-500 underline decoration-amber-400 decoration-6 underline-offset-8">
                 CHAMPIONSHIP PERFORMANCE
               </span>
             </h1>
 
-            <p className="max-w-xl mx-auto lg:mx-0 text-white/85 text-sm sm:text-base xl:text-lg mb-8 leading-relaxed font-bold">
-              Engineered for lasting durability and verified comfort: Men's sneakers & formal dress shoes, Women's luxury stilettos, Boys' LED trainers, and pro Sports spikes & cleats.
+            <p className="max-w-xl mx-auto lg:mx-0 text-white text-sm sm:text-base xl:text-lg mb-8 leading-relaxed font-bold">
+              Engineered for lasting durability and verified comfort: Men&apos;s sneakers &amp; formal dress shoes, Women&apos;s luxury stilettos, Boys&apos; LED trainers, and pro Sports spikes &amp; cleats.
             </p>
 
-            {/* 4 Child Page Action Buttons */}
+            {/* 4 Child Page Action Buttons in Golden & Blue */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-8">
               <button
                 onClick={() => onNavigatePage('women')}
-                className="px-5 py-3 rounded-xl font-black bg-emerald-600 text-white shadow-xl hover:bg-emerald-700 transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-xs sm:text-sm cursor-pointer"
+                className="px-5 py-3 rounded-xl font-black bg-[#fed828] hover:bg-amber-300 text-black border-2 border-blue-950 shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-xs sm:text-sm cursor-pointer"
               >
-                <span>Women's Collection</span>
+                <span>Women&apos;s Collection</span>
               </button>
 
               <button
                 onClick={() => onNavigatePage('men')}
-                className="px-5 py-3 rounded-xl font-black bg-red-600 text-white shadow-xl hover:bg-red-700 transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-xs sm:text-sm cursor-pointer"
+                className="px-5 py-3 rounded-xl font-black bg-blue-600 hover:bg-blue-500 text-white border-2 border-amber-400 shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-xs sm:text-sm cursor-pointer"
               >
-                <span>Men's Collection</span>
+                <span>Men&apos;s Collection</span>
               </button>
 
               <button
                 onClick={() => onNavigatePage('boys')}
-                className="px-5 py-3 rounded-xl font-black bg-emerald-600 text-white shadow-xl hover:bg-emerald-700 transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-xs sm:text-sm cursor-pointer"
+                className="px-5 py-3 rounded-xl font-black bg-[#fed828] hover:bg-amber-300 text-black border-2 border-blue-950 shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-xs sm:text-sm cursor-pointer"
               >
-                <span>Boys' Sneakers</span>
+                <span>Boys&apos; Sneakers</span>
               </button>
 
               <button
                 onClick={() => onNavigatePage('sports')}
-                className="px-5 py-3 rounded-xl font-black bg-red-600 text-white shadow-xl hover:bg-red-700 transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-xs sm:text-sm cursor-pointer"
+                className="px-5 py-3 rounded-xl font-black bg-blue-600 hover:bg-blue-500 text-white border-2 border-amber-400 shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-xs sm:text-sm cursor-pointer"
               >
-                <Trophy className="w-4 h-4 text-yellow-300" />
-                <span>Sports Cleats & Gear</span>
+                <Trophy className="w-4 h-4 text-red-500" />
+                <span>Sports Cleats &amp; Gear</span>
               </button>
             </div>
 
             {/* Feature Badges Strip */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs font-black text-white">
-              <span className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/15">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                <span>18-Point QC & 90-Day Warranty</span>
+              <span className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-blue-950/75 backdrop-blur-sm border border-amber-400/50">
+                <ShieldCheck className="w-4 h-4 text-white" />
+                <span>18-Point QC &amp; 90-Day Warranty</span>
               </span>
-              <span className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/15">
-                <Truck className="w-4 h-4 text-red-400" />
+              <span className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-blue-950/75 backdrop-blur-sm border border-amber-400/50">
+                <Truck className="w-4 h-4 text-red-500" />
                 <span>Free Express Shipping (2–4 Days)</span>
               </span>
-              <span className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/15">
-                <Sparkles className="w-4 h-4 text-yellow-400" />
+              <span className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-blue-950/75 backdrop-blur-sm border border-amber-400/50">
+                <Sparkles className="w-4 h-4 text-white" />
                 <span>Open-Parcel COD · 4.9★</span>
               </span>
             </div>
@@ -162,10 +162,10 @@ export const Hero: React.FC<HeroProps> = ({
             <div className="mt-8 flex justify-center lg:justify-start">
               <a
                 href="#catalog"
-                className="inline-flex items-center space-x-2 text-xs font-black uppercase tracking-wider text-white bg-white/10 backdrop-blur-md px-5 py-2.5 rounded-full hover:bg-white hover:text-black transition-all shadow-md border border-white/20"
+                className="inline-flex items-center space-x-2 text-xs font-black uppercase tracking-wider text-black bg-[#fed828] px-5 py-2.5 rounded-full hover:bg-white transition-all shadow-md border-2 border-blue-950"
               >
                 <span>Explore Full Catalog</span>
-                <ArrowDown className="w-4 h-4 animate-bounce text-red-400" />
+                <ArrowDown className="w-4 h-4 animate-bounce text-red-600" />
               </a>
             </div>
           </div>
@@ -201,15 +201,15 @@ export const Hero: React.FC<HeroProps> = ({
                               [slide.id]: true,
                             }))
                           }
-                          className="w-full h-full object-contain rounded-3xl drop-shadow-[0_24px_45px_rgba(0,0,0,0.75)] select-none"
+                          className="w-full h-full object-contain rounded-3xl drop-shadow-[0_24px_45px_rgba(0,0,0,0.65)] select-none"
                           style={{
                             imageRendering: 'auto',
                             filter: 'contrast(1.04) saturate(1.05)',
                           }}
                         />
                       ) : (
-                        <div className="w-full h-full rounded-3xl bg-neutral-900/60 flex flex-col items-center justify-center text-white/70 p-6 text-center">
-                          <Trophy className="w-10 h-10 text-amber-400 mb-2" />
+                        <div className="w-full h-full rounded-3xl bg-blue-950/60 flex flex-col items-center justify-center text-white p-6 text-center">
+                          <Trophy className="w-10 h-10 text-red-500 mb-2" />
                           <span className="text-xs font-black">
                             {slide.alt}
                           </span>
@@ -224,7 +224,7 @@ export const Hero: React.FC<HeroProps> = ({
                   type="button"
                   onClick={handlePrevSlide}
                   aria-label="Previous shoe slide"
-                  className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/55 hover:bg-red-600 text-white flex items-center justify-center backdrop-blur-md transition-all cursor-pointer shadow-lg opacity-80 group-hover:opacity-100"
+                  className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-blue-950/75 hover:bg-red-600 text-white border border-amber-400/60 flex items-center justify-center backdrop-blur-md transition-all cursor-pointer shadow-lg opacity-85 group-hover:opacity-100"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
@@ -233,7 +233,7 @@ export const Hero: React.FC<HeroProps> = ({
                   type="button"
                   onClick={handleNextSlide}
                   aria-label="Next shoe slide"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/55 hover:bg-red-600 text-white flex items-center justify-center backdrop-blur-md transition-all cursor-pointer shadow-lg opacity-80 group-hover:opacity-100"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-blue-950/75 hover:bg-red-600 text-white border border-amber-400/60 flex items-center justify-center backdrop-blur-md transition-all cursor-pointer shadow-lg opacity-85 group-hover:opacity-100"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
@@ -250,8 +250,8 @@ export const Hero: React.FC<HeroProps> = ({
                     aria-current={activeSlide === idx ? 'true' : undefined}
                     className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                       activeSlide === idx
-                        ? 'w-7 bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.75)]'
-                        : 'w-2 bg-white/35 hover:bg-white/75'
+                        ? 'w-7 bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.85)]'
+                        : 'w-2 bg-white/40 hover:bg-white/80'
                     }`}
                   />
                 ))}

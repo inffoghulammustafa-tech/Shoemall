@@ -77,13 +77,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({
       
       {/* Page Header */}
       <div className="text-center max-w-3xl mx-auto mb-14">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-600 text-white font-black text-xs uppercase tracking-wider mb-4 shadow-md">
-          <Phone className="w-4 h-4 text-yellow-300" />
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-800 border-2 border-amber-400 text-white font-black text-xs uppercase tracking-wider mb-4 shadow-md">
+          <Phone className="w-4 h-4 text-amber-300" />
           <span>24/7 CUSTOMER CARE & STORE NETWORK</span>
         </div>
 
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-black tracking-tight leading-tight">
-          GET IN <span className="text-red-600 underline decoration-red-600 decoration-4">TOUCH</span> WITH US
+          GET IN <span className="text-red-600 underline decoration-blue-700 decoration-4">TOUCH</span> WITH US
         </h1>
 
         <p className="mt-4 text-base sm:text-lg font-bold text-black/85 leading-relaxed">
@@ -96,28 +96,28 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             href="https://wa.me/923001234567?text=Hello%20NeonKicks%20Support!%20I%20have%20an%20inquiry%20about%20your%20shoes."
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-xl transition-transform transform hover:-translate-y-0.5 flex items-center gap-2"
+            className="px-6 py-3 rounded-full bg-blue-700 hover:bg-blue-800 border-2 border-amber-400 text-white font-black text-sm shadow-xl transition-transform transform hover:-translate-y-0.5 flex items-center gap-2"
           >
-            <MessageSquare className="w-4 h-4 text-yellow-300" />
+            <MessageSquare className="w-4 h-4 text-amber-300" />
             <span>Chat on WhatsApp (+92 300 1234567)</span>
           </a>
           <a
             href="tel:+923001234567"
-            className="px-6 py-3 rounded-full bg-red-600 hover:bg-red-700 text-white font-black text-sm shadow-xl transition-transform transform hover:-translate-y-0.5 flex items-center gap-2"
+            className="px-6 py-3 rounded-full bg-[#fed828] hover:bg-amber-300 border-2 border-blue-900 text-black font-black text-sm shadow-xl transition-transform transform hover:-translate-y-0.5 flex items-center gap-2"
           >
-            <Phone className="w-4 h-4" />
+            <Phone className="w-4 h-4 text-red-600" />
             <span>Call Direct Helpline</span>
           </a>
         </div>
       </div>
 
-      {/* Grid: 3 Contact Method Info Cards (Clean floating cards) */}
+      {/* Grid: 3 Contact Method Info Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
         
         {/* Card 1: Phone & WhatsApp */}
         <div className="box-hover-dual-lines bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col justify-between hover:-translate-y-1">
           <div>
-            <div className="w-12 h-12 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-700 mb-4 shadow">
+            <div className="w-12 h-12 rounded-2xl bg-blue-100 border border-blue-800/30 flex items-center justify-center text-black mb-4 shadow">
               <Phone className="w-6 h-6" />
             </div>
             <span className="text-xs font-black uppercase text-red-600 block mb-1">
@@ -130,23 +130,23 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               Instant assistance for urgent orders, size alterations, and courier dispatch numbers.
             </p>
             <div className="space-y-1.5 text-xs font-black text-black">
-              <p>WhatsApp: <span className="text-emerald-700">+92 300 1234567</span></p>
-              <p>Helpline: <span className="text-red-600">+92 42 35789012</span></p>
-              <p>Toll-Free: <span className="text-black">0800-KICKS (54257)</span></p>
+              <p>WhatsApp: <span className="text-red-600">+92 300 1234567</span></p>
+              <p>Helpline: <span className="text-black">+92 42 35789012</span></p>
+              <p>Toll-Free: <span className="text-red-600">0800-KICKS (54257)</span></p>
             </div>
           </div>
-          <div className="mt-5 pt-3 border-t border-black/10 flex items-center gap-1.5 text-[11px] font-black text-emerald-700">
-            <Clock className="w-3.5 h-3.5" /> 9:00 AM – 11:00 PM PST
+          <div className="mt-5 pt-3 border-t border-blue-900/15 flex items-center gap-1.5 text-[11px] font-black text-black">
+            <Clock className="w-3.5 h-3.5 text-red-600" /> 9:00 AM – 11:00 PM PST
           </div>
         </div>
 
         {/* Card 2: Store Locations */}
         <div className="box-hover-dual-lines bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col justify-between hover:-translate-y-1">
           <div>
-            <div className="w-12 h-12 rounded-2xl bg-red-100 flex items-center justify-center text-red-600 mb-4 shadow">
+            <div className="w-12 h-12 rounded-2xl bg-amber-100 border border-amber-400 flex items-center justify-center text-red-600 mb-4 shadow">
               <MapPin className="w-6 h-6" />
             </div>
-            <span className="text-xs font-black uppercase text-emerald-700 block mb-1">
+            <span className="text-xs font-black uppercase text-black block mb-1">
               Store Locations
             </span>
             <h3 className="text-xl font-black text-black mb-2">
@@ -161,7 +161,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               <p><span className="text-red-600">Islamabad:</span> Beverly Centre, Blue Area</p>
             </div>
           </div>
-          <div className="mt-5 pt-3 border-t border-black/10 flex items-center gap-1.5 text-[11px] font-black text-red-600">
+          <div className="mt-5 pt-3 border-t border-blue-900/15 flex items-center gap-1.5 text-[11px] font-black text-red-600">
             <Clock className="w-3.5 h-3.5" /> Mon - Sun: 11 AM – 10 PM
           </div>
         </div>
@@ -169,7 +169,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
         {/* Card 3: Email & Support */}
         <div className="box-hover-dual-lines bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col justify-between hover:-translate-y-1">
           <div>
-            <div className="w-12 h-12 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-700 mb-4 shadow">
+            <div className="w-12 h-12 rounded-2xl bg-blue-100 border border-blue-800/30 flex items-center justify-center text-black mb-4 shadow">
               <Mail className="w-6 h-6" />
             </div>
             <span className="text-xs font-black uppercase text-red-600 block mb-1">
@@ -182,13 +182,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               Send detailed inquiries for bulk sports team orders, corporate supplies, or returns.
             </p>
             <div className="space-y-1.5 text-xs font-black text-black">
-              <p>General: <span className="text-emerald-700">support@neonkicks.com</span></p>
-              <p>Orders: <span className="text-red-600">orders@neonkicks.com</span></p>
-              <p>Bulk/Teams: <span className="text-black">teams@neonkicks.com</span></p>
+              <p>General: <span className="text-red-600">support@neonkicks.com</span></p>
+              <p>Orders: <span className="text-black">orders@neonkicks.com</span></p>
+              <p>Bulk/Teams: <span className="text-red-600">teams@neonkicks.com</span></p>
             </div>
           </div>
-          <div className="mt-5 pt-3 border-t border-black/10 flex items-center gap-1.5 text-[11px] font-black text-emerald-700">
-            <CheckCircle2 className="w-3.5 h-3.5" /> Average response: &lt; 2 Hours
+          <div className="mt-5 pt-3 border-t border-blue-900/15 flex items-center gap-1.5 text-[11px] font-black text-black">
+            <CheckCircle2 className="w-3.5 h-3.5 text-red-600" /> Average response: &lt; 2 Hours
           </div>
         </div>
 
@@ -200,7 +200,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
         {/* Form Container */}
         <div className="box-hover-dual-lines lg:col-span-7 bg-white/95 backdrop-blur-md rounded-3xl p-8 sm:p-10 shadow-2xl hover:-translate-y-1">
           <div className="mb-6">
-            <div className="inline-block px-3 py-1 rounded-full bg-red-600 text-white font-black text-xs uppercase mb-2 shadow">
+            <div className="inline-block px-3 py-1 rounded-full bg-blue-800 border border-amber-400 text-white font-black text-xs uppercase mb-2 shadow">
               SEND DIRECT MESSAGE
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-black">
@@ -212,8 +212,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           </div>
 
           {formSubmitted ? (
-            <div className="bg-emerald-100 p-8 rounded-2xl text-center space-y-3 shadow-inner">
-              <CheckCircle2 className="w-12 h-12 text-emerald-700 mx-auto" />
+            <div className="bg-blue-50 border-2 border-amber-400 p-8 rounded-2xl text-center space-y-3 shadow-inner">
+              <CheckCircle2 className="w-12 h-12 text-red-600 mx-auto" />
               <h3 className="text-2xl font-black text-black">
                 Message Sent Successfully!
               </h3>
@@ -234,7 +234,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     placeholder="e.g. Usman Tariq"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full bg-yellow-50 text-black font-bold text-sm px-4 py-3 rounded-xl border border-black/20 focus:outline-none focus:ring-2 focus:ring-red-600 placeholder:text-gray-500 shadow-sm"
+                    className="w-full bg-amber-50 text-black font-bold text-sm px-4 py-3 rounded-xl border-2 border-blue-800/30 focus:outline-none focus:ring-2 focus:ring-blue-700 placeholder:text-black/50 shadow-sm"
                   />
                 </div>
 
@@ -248,7 +248,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     placeholder="e.g. +92 321 9876543"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full bg-yellow-50 text-black font-bold text-sm px-4 py-3 rounded-xl border border-black/20 focus:outline-none focus:ring-2 focus:ring-red-600 placeholder:text-gray-500 shadow-sm"
+                    className="w-full bg-amber-50 text-black font-bold text-sm px-4 py-3 rounded-xl border-2 border-blue-800/30 focus:outline-none focus:ring-2 focus:ring-blue-700 placeholder:text-black/50 shadow-sm"
                   />
                 </div>
               </div>
@@ -263,7 +263,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     placeholder="e.g. usman@gmail.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full bg-yellow-50 text-black font-bold text-sm px-4 py-3 rounded-xl border border-black/20 focus:outline-none focus:ring-2 focus:ring-red-600 placeholder:text-gray-500 shadow-sm"
+                    className="w-full bg-amber-50 text-black font-bold text-sm px-4 py-3 rounded-xl border-2 border-blue-800/30 focus:outline-none focus:ring-2 focus:ring-blue-700 placeholder:text-black/50 shadow-sm"
                   />
                 </div>
 
@@ -274,7 +274,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full bg-yellow-50 text-black font-bold text-sm px-4 py-3 rounded-xl border border-black/20 focus:outline-none focus:ring-2 focus:ring-red-600 shadow-sm"
+                    className="w-full bg-amber-50 text-black font-bold text-sm px-4 py-3 rounded-xl border-2 border-blue-800/30 focus:outline-none focus:ring-2 focus:ring-blue-700 shadow-sm"
                   >
                     <option value="Order Tracking">Order Tracking & Delivery Status</option>
                     <option value="Size Exchange">Size Exchange or Fit Issue</option>
@@ -296,19 +296,19 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   placeholder="Tell us what shoe model, size, or help you need..."
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="w-full bg-yellow-50 text-black font-bold text-sm px-4 py-3 rounded-xl border border-black/20 focus:outline-none focus:ring-2 focus:ring-red-600 placeholder:text-gray-500 resize-none shadow-sm"
+                  className="w-full bg-amber-50 text-black font-bold text-sm px-4 py-3 rounded-xl border-2 border-blue-800/30 focus:outline-none focus:ring-2 focus:ring-blue-700 placeholder:text-black/50 resize-none shadow-sm"
                 />
               </div>
 
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div className="flex items-center gap-2 text-xs font-black text-black">
-                  <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+                  <ShieldCheck className="w-4 h-4 text-red-600 shrink-0" />
                   <span>Privacy protected · Instant WhatsApp callback</span>
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-xl transition-all flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-blue-700 hover:bg-blue-800 border-2 border-amber-400 text-white font-black text-sm shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
                   <span>Submit Message</span>
@@ -321,7 +321,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
         {/* FAQs Container */}
         <div className="box-hover-dual-lines lg:col-span-5 bg-white/95 backdrop-blur-md rounded-3xl p-8 sm:p-10 shadow-2xl flex flex-col justify-between hover:-translate-y-1">
           <div>
-            <div className="inline-block px-3 py-1 rounded-full bg-emerald-600 text-white font-black text-xs uppercase mb-2 shadow">
+            <div className="inline-block px-3 py-1 rounded-full bg-[#fed828] border border-blue-900 text-black font-black text-xs uppercase mb-2 shadow">
               FREQUENTLY ASKED
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-black mb-2">
@@ -337,16 +337,16 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 return (
                   <div
                     key={idx}
-                    className={`rounded-2xl transition-all overflow-hidden ${
+                    className={`rounded-2xl transition-all overflow-hidden border ${
                       isOpen
-                        ? 'bg-red-50/80 shadow'
-                        : 'bg-yellow-50/80 hover:bg-yellow-100'
+                        ? 'bg-blue-50 border-blue-700 shadow'
+                        : 'bg-amber-50/80 border-amber-300/70 hover:bg-amber-100'
                     }`}
                   >
                     <button
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      className="w-full text-left p-4 flex items-center justify-between gap-2"
+                      className="w-full text-left p-4 flex items-center justify-between gap-2 cursor-pointer"
                     >
                       <span className="text-xs sm:text-sm font-black text-black">
                         {faq.q}
@@ -358,7 +358,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       />
                     </button>
                     {isOpen && (
-                      <div className="px-4 pb-4 text-xs font-bold text-black/90 leading-relaxed border-t border-black/10 pt-2">
+                      <div className="px-4 pb-4 text-xs font-bold text-black/90 leading-relaxed border-t border-blue-900/15 pt-2">
                         {faq.a}
                       </div>
                     )}
@@ -368,11 +368,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-black/10 flex items-center justify-between">
+          <div className="mt-6 pt-4 border-t border-blue-900/15 flex items-center justify-between">
             <span className="text-xs font-black text-black">Need more help?</span>
             <button
               onClick={() => onNavigatePage('services')}
-              className="text-xs font-black text-red-600 hover:underline"
+              className="text-xs font-black text-red-600 hover:underline cursor-pointer"
             >
               See All Services →
             </button>

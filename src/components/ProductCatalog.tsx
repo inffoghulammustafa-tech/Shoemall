@@ -90,59 +90,59 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button
               onClick={() => onNavigatePage('women')}
-              className="px-6 py-3 rounded-full font-black bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center space-x-2 text-xs sm:text-sm cursor-pointer"
+              className="px-6 py-3 rounded-full font-black bg-[#fed828] hover:bg-amber-300 text-black border-2 border-blue-900 shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center space-x-2 text-xs sm:text-sm cursor-pointer"
             >
-              <span>Women's Footwear</span>
-              <span className="text-[11px] opacity-80 font-mono">({womenCount})</span>
+              <span>Women&apos;s Footwear</span>
+              <span className="text-[11px] font-mono text-red-600">({womenCount})</span>
             </button>
 
             <button
               onClick={() => onNavigatePage('men')}
-              className="px-6 py-3 rounded-full font-black bg-red-600 hover:bg-red-700 text-white shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center space-x-2 text-xs sm:text-sm cursor-pointer"
+              className="px-6 py-3 rounded-full font-black bg-blue-700 hover:bg-blue-800 text-white border-2 border-amber-400 shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center space-x-2 text-xs sm:text-sm cursor-pointer"
             >
-              <span>Men's Footwear</span>
-              <span className="text-[11px] opacity-80 font-mono">({menCount})</span>
+              <span>Men&apos;s Footwear</span>
+              <span className="text-[11px] font-mono text-white">({menCount})</span>
             </button>
 
             <button
               onClick={() => onNavigatePage('boys')}
-              className="px-6 py-3 rounded-full font-black bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center space-x-2 text-xs sm:text-sm cursor-pointer"
+              className="px-6 py-3 rounded-full font-black bg-[#fed828] hover:bg-amber-300 text-black border-2 border-blue-900 shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center space-x-2 text-xs sm:text-sm cursor-pointer"
             >
-              <span>Boys' Sneakers</span>
-              <span className="text-[11px] opacity-80 font-mono">({boysCount})</span>
+              <span>Boys&apos; Sneakers</span>
+              <span className="text-[11px] font-mono text-red-600">({boysCount})</span>
             </button>
 
             <button
               onClick={() => onNavigatePage('sports')}
-              className="px-6 py-3 rounded-full font-black bg-red-600 hover:bg-red-700 text-white shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center space-x-2 text-xs sm:text-sm cursor-pointer"
+              className="px-6 py-3 rounded-full font-black bg-blue-700 hover:bg-blue-800 text-white border-2 border-amber-400 shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center space-x-2 text-xs sm:text-sm cursor-pointer"
             >
-              <Trophy className="w-4 h-4 text-yellow-300" />
-              <span>Sports Cleats & Gear</span>
-              <span className="text-[11px] opacity-80 font-mono">({sportsCount})</span>
+              <Trophy className="w-4 h-4 text-red-500" />
+              <span>Sports Cleats &amp; Gear</span>
+              <span className="text-[11px] font-mono text-white">({sportsCount})</span>
             </button>
           </div>
         </div>
       )}
 
-      {/* Main Controls Bar (Clean Borderless Floating Design) */}
-      <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 mb-8 pb-4 border-b-2 border-black/15">
+      {/* Main Controls Bar */}
+      <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 mb-8 pb-4 border-b-2 border-blue-900/20">
         <div>
           <div className="flex items-center space-x-3">
             <h2 className="text-3xl sm:text-4xl font-black text-black font-display tracking-tight">
               ALL FOOTWEAR <span className="text-red-600">CATALOGUE</span>
             </h2>
-            <span className="text-xs font-mono px-3 py-1 rounded-full bg-black text-white font-black shadow">
+            <span className="text-xs font-mono px-3 py-1 rounded-full bg-blue-800 border border-amber-400 text-white font-black shadow">
               {filtered.length} Items
             </span>
           </div>
-          <p className="text-xs sm:text-sm font-bold text-black/85 mt-1">
+          <p className="text-xs sm:text-sm font-bold text-black mt-1">
             Displaying realistic footwear photography in{' '}
-            <strong className={currency === 'PKR' ? 'text-red-600' : 'text-emerald-800'}>
+            <strong className="text-red-600">
               {currency === 'PKR' ? 'Pakistani Rupees (PKR)' : 'US Dollars (USD)'}
             </strong>
             {searchQuery && (
               <span>
-                {' '}· Matching "<span className="text-red-600">{searchQuery}</span>"
+                {' '}· Matching &quot;<span className="text-red-600">{searchQuery}</span>&quot;
               </span>
             )}
           </p>
@@ -151,12 +151,12 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
         {/* Filter Tabs & Sort Selection */}
         <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
           {/* Segmented Filter Buttons */}
-          <div className="flex flex-wrap gap-1.5 p-1 bg-black/10 rounded-full backdrop-blur-sm">
+          <div className="flex flex-wrap gap-1.5 p-1.5 bg-blue-950/10 border border-blue-800/25 rounded-full backdrop-blur-sm">
             <button
               onClick={() => onFilterChange('all')}
-              className={`px-4 py-1.5 text-xs font-black rounded-full transition-all ${
+              className={`px-4 py-1.5 text-xs font-black rounded-full transition-all cursor-pointer ${
                 activeFilter === 'all'
-                  ? 'bg-black text-white shadow-md'
+                  ? 'bg-blue-800 text-white shadow-md'
                   : 'text-black hover:text-red-600'
               }`}
             >
@@ -164,19 +164,19 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
             </button>
             <button
               onClick={() => onFilterChange('women')}
-              className={`px-4 py-1.5 text-xs font-black rounded-full transition-all ${
+              className={`px-4 py-1.5 text-xs font-black rounded-full transition-all cursor-pointer ${
                 activeFilter === 'women'
-                  ? 'bg-emerald-600 text-white shadow-md'
-                  : 'text-black hover:text-emerald-800'
+                  ? 'bg-[#fed828] text-black border border-blue-900 shadow-md'
+                  : 'text-black hover:text-red-600'
               }`}
             >
               Women ({womenCount})
             </button>
             <button
               onClick={() => onFilterChange('men')}
-              className={`px-4 py-1.5 text-xs font-black rounded-full transition-all ${
+              className={`px-4 py-1.5 text-xs font-black rounded-full transition-all cursor-pointer ${
                 activeFilter === 'men'
-                  ? 'bg-red-600 text-white shadow-md'
+                  ? 'bg-blue-700 text-white shadow-md'
                   : 'text-black hover:text-red-600'
               }`}
             >
@@ -184,19 +184,19 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
             </button>
             <button
               onClick={() => onFilterChange('boys')}
-              className={`px-4 py-1.5 text-xs font-black rounded-full transition-all ${
+              className={`px-4 py-1.5 text-xs font-black rounded-full transition-all cursor-pointer ${
                 activeFilter === 'boys'
-                  ? 'bg-emerald-600 text-white shadow-md'
-                  : 'text-black hover:text-emerald-800'
+                  ? 'bg-[#fed828] text-black border border-blue-900 shadow-md'
+                  : 'text-black hover:text-red-600'
               }`}
             >
               Boys ({boysCount})
             </button>
             <button
               onClick={() => onFilterChange('sports')}
-              className={`px-4 py-1.5 text-xs font-black rounded-full transition-all ${
+              className={`px-4 py-1.5 text-xs font-black rounded-full transition-all cursor-pointer ${
                 activeFilter === 'sports'
-                  ? 'bg-red-600 text-white shadow-md'
+                  ? 'bg-blue-700 text-white shadow-md'
                   : 'text-black hover:text-red-600'
               }`}
             >
@@ -209,7 +209,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
             <select
               value={sortOption}
               onChange={(e) => onSortChange(e.target.value as SortOption)}
-              className="bg-white/90 text-xs font-black text-black rounded-full px-4 py-2 pr-8 focus:outline-none focus:ring-2 focus:ring-red-600 cursor-pointer appearance-none shadow-md border border-black/15"
+              className="bg-white text-xs font-black text-black rounded-full px-4 py-2 pr-8 focus:outline-none focus:ring-2 focus:ring-blue-700 cursor-pointer appearance-none shadow-md border-2 border-blue-800"
             >
               <option value="featured">Sort: Featured</option>
               <option value="price-asc">Price: Low to High</option>
@@ -223,10 +223,10 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
 
       {/* Grid of Realistic Big Footwear */}
       {filtered.length === 0 ? (
-        <div className="p-16 text-center rounded-3xl my-8">
+        <div className="p-16 text-center rounded-3xl my-8 bg-white/80 border-2 border-blue-800">
           <span className="text-6xl block mb-3">👟</span>
           <h3 className="text-2xl font-black text-black mb-2">No Shoes Match Search</h3>
-          <p className="text-sm font-bold text-black/80 mb-6 max-w-sm mx-auto">
+          <p className="text-sm font-bold text-black mb-6 max-w-sm mx-auto">
             Try adjusting your query or resetting all filters.
           </p>
           <button
@@ -234,7 +234,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
               onFilterChange('all');
               onClearSearch();
             }}
-            className="px-6 py-3 bg-emerald-600 text-white font-black text-xs rounded-full shadow-lg hover:bg-emerald-700 transition-all"
+            className="px-6 py-3 bg-blue-700 text-white border-2 border-amber-400 font-black text-xs rounded-full shadow-lg hover:bg-blue-800 transition-all cursor-pointer"
           >
             Reset Filters
           </button>

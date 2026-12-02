@@ -41,17 +41,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   return (
     <div
       onClick={() => onQuickView(product)}
-      className="realistic-shoe-card relative flex flex-col justify-between group cursor-pointer p-3 sm:p-4 rounded-3xl transition-all duration-300 hover:bg-black/[0.04]"
+      className="realistic-shoe-card relative flex flex-col justify-between group cursor-pointer p-3 sm:p-4 rounded-3xl transition-all duration-300 hover:bg-blue-900/[0.04]"
     >
       {/* Product Image Area - Frameless, Realistic Floating Shoe, Extra Big Size */}
       <div className="relative w-full h-72 sm:h-84 flex items-center justify-center overflow-visible">
         
         {/* Soft Radial Ground Shadow for Hyper-Realistic 3D Footwear Depth */}
-        <div className="absolute bottom-2 w-3/4 h-8 bg-black/25 rounded-full blur-xl group-hover:scale-95 group-hover:opacity-40 transition-all duration-300 pointer-events-none" />
+        <div className="absolute bottom-2 w-3/4 h-8 bg-blue-950/20 rounded-full blur-xl group-hover:scale-95 group-hover:opacity-40 transition-all duration-300 pointer-events-none" />
 
         {/* Authenticity / Status Badge (Floating Minimalist) */}
         <div className="absolute top-2 left-2 z-10 flex items-center gap-1.5 pointer-events-none">
-          <span className="text-[10px] font-mono font-black tracking-wider px-2.5 py-0.5 rounded-full bg-black text-white shadow-md">
+          <span className="text-[10px] font-mono font-black tracking-wider px-2.5 py-0.5 rounded-full bg-blue-800 border border-amber-400 text-white shadow-md">
             {product.badge}
           </span>
         </div>
@@ -145,14 +145,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {/* Sizes Indicator */}
           <div className="mt-1.5 flex items-center gap-1.5 text-[11px] text-black font-black font-mono">
             <span>Sizes:</span>
-            <span className="text-emerald-800">EU {product.sizes[0]}–{product.sizes[product.sizes.length - 1]}</span>
+            <span className="text-red-600">EU {product.sizes[0]}–{product.sizes[product.sizes.length - 1]}</span>
           </div>
         </div>
 
         {/* Price & Add to Cart Baseline */}
-        <div className="mt-4 pt-2.5 border-t border-black/15 flex items-center justify-between gap-2">
+        <div className="mt-4 pt-2.5 border-t border-blue-900/15 flex items-center justify-between gap-2">
           <div>
-            <span className="text-[10px] text-black/70 block uppercase font-black tracking-wider">
+            <span className="text-[10px] text-black/80 block uppercase font-black tracking-wider">
               Price
             </span>
             <span className="text-lg sm:text-xl font-black text-red-600 font-mono tabular-nums">
@@ -160,17 +160,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             </span>
           </div>
 
-          {/* Add to Cart Button */}
+          {/* Add to Cart Button in Royal Blue with Golden Border */}
           <button
             onClick={handleAdd}
             disabled={!product.inStock}
             className={`px-4 py-2.5 rounded-full text-xs font-black shadow-lg transition-all duration-200 flex items-center space-x-1.5 whitespace-nowrap ${
               product.inStock
-                ? 'bg-emerald-600 hover:bg-emerald-700 text-white transform active:scale-95 hover:shadow-xl cursor-pointer'
-                : 'bg-neutral-300 text-neutral-600 cursor-not-allowed'
+                ? 'bg-blue-700 hover:bg-blue-800 text-white border-2 border-amber-400 transform active:scale-95 hover:shadow-xl cursor-pointer'
+                : 'bg-white text-black border border-black/30 cursor-not-allowed'
             }`}
           >
-            <ShoppingBag className="w-4 h-4" />
+            <ShoppingBag className="w-4 h-4 text-white" />
             <span>
               {!product.inStock ? 'Out of Stock' : addedAnim ? 'Added!' : 'Add to Cart'}
             </span>

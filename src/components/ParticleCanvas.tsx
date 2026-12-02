@@ -36,7 +36,7 @@ export const ParticleCanvas: React.FC = () => {
         this.size = Math.random() * 2 + 0.5;
         this.speedX = (Math.random() - 0.5) * 0.4;
         this.speedY = (Math.random() - 0.5) * 0.4;
-        const palette = ['#dc2626', '#16a34a', '#18181b'];
+        const palette = ['#f59e0b', '#fbbf24', '#1d4ed8', '#2563eb'];
         this.color = palette[Math.floor(Math.random() * palette.length)];
         this.alpha = Math.random() * 0.25 + 0.1;
       }
@@ -83,7 +83,7 @@ export const ParticleCanvas: React.FC = () => {
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < 100) {
             ctx.save();
-            ctx.strokeStyle = '#00f3ff';
+            ctx.strokeStyle = '#1d4ed8';
             ctx.globalAlpha = (1 - dist / 100) * 0.08;
             ctx.lineWidth = 0.6;
             ctx.beginPath();

@@ -36,13 +36,13 @@ export const PromoBanner: React.FC<PromoBannerProps> = ({ currency }) => {
 
   return (
     <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-6">
-      {/* Borderless Floating Banner with Soft Shadow */}
-      <div className="bg-white/90 backdrop-blur-md rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
+      {/* Golden & Blue Banner */}
+      <div className="bg-gradient-to-r from-amber-100 via-white to-blue-50 border-2 border-blue-800 rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
         
         <div className="space-y-2 text-center md:text-left">
           <div className="flex flex-wrap items-center gap-2 justify-center md:justify-start">
-            <span className="text-xs font-black uppercase tracking-wider text-white bg-red-600 px-3.5 py-1 rounded-full flex items-center gap-1.5 shadow">
-              <Truck className="w-3.5 h-3.5" />
+            <span className="text-xs font-black uppercase tracking-wider text-white bg-blue-700 border border-amber-400 px-3.5 py-1 rounded-full flex items-center gap-1.5 shadow">
+              <Truck className="w-3.5 h-3.5 text-white" />
               <span>Free Express Delivery Across Pakistan (COD Available)</span>
             </span>
           </div>
@@ -53,30 +53,30 @@ export const PromoBanner: React.FC<PromoBannerProps> = ({ currency }) => {
 
           <p className="text-black text-xs sm:text-sm font-bold">
             Active currency:{' '}
-            <span className={currency === 'PKR' ? 'text-red-600 font-black' : 'text-emerald-700 font-black'}>
+            <span className="text-red-600 font-black">
               {currency === 'PKR' ? 'PKR (Pakistani Rupees · 1 USD = 280 PKR)' : 'USD (US Dollars)'}
             </span>
-            {' '}· Open-Parcel COD & 7-Day Doorstep Exchange Guarantee
+            {' '}· Open-Parcel COD &amp; 7-Day Doorstep Exchange Guarantee
           </p>
         </div>
 
-        {/* Countdown Timer in clean rounded capsules */}
-        <div className="shrink-0 bg-yellow-400/30 p-3.5 rounded-2xl text-center shadow-inner">
+        {/* Countdown Timer in Golden & Blue */}
+        <div className="shrink-0 bg-[#fed828] border-2 border-blue-900 p-3.5 rounded-2xl text-center shadow-md">
           <span className="text-[11px] font-black uppercase text-black block mb-2 flex items-center justify-center gap-1">
             <Clock className="w-3.5 h-3.5 text-red-600" /> Flash Deals Close In:
           </span>
           <div className="flex items-center space-x-2 font-mono text-xl sm:text-2xl font-black text-red-600">
-            <div className="bg-white px-2.5 py-1 rounded-xl shadow-md">
+            <div className="bg-white border border-blue-900 px-2.5 py-1 rounded-xl shadow-md">
               {pad(timeLeft.hours)}
               <span className="text-[9px] block text-black font-sans uppercase">Hrs</span>
             </div>
             <span className="text-black">:</span>
-            <div className="bg-white px-2.5 py-1 rounded-xl shadow-md">
+            <div className="bg-white border border-blue-900 px-2.5 py-1 rounded-xl shadow-md">
               {pad(timeLeft.minutes)}
               <span className="text-[9px] block text-black font-sans uppercase">Min</span>
             </div>
             <span className="text-black">:</span>
-            <div className="bg-white px-2.5 py-1 rounded-xl shadow-md">
+            <div className="bg-white border border-blue-900 px-2.5 py-1 rounded-xl shadow-md">
               {pad(timeLeft.seconds)}
               <span className="text-[9px] block text-black font-sans uppercase">Sec</span>
             </div>

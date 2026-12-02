@@ -78,13 +78,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     setSubmittedOrder(newOrder);
     onOrderComplete(newOrder);
 
-    // Fire celebration confetti in red, green, yellow, black
+    // Fire celebration confetti in golden, blue, red, white
     try {
       confetti({
         particleCount: 100,
         spread: 80,
         origin: { y: 0.6 },
-        colors: ['#dc2626', '#16a34a', '#fed828', '#000000'],
+        colors: ['#fbbf24', '#1d4ed8', '#dc2626', '#ffffff'],
       });
     } catch {
       // safe fallback
@@ -94,11 +94,11 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
       <div
-        className="bg-white max-w-2xl w-full rounded-3xl border-4 border-red-600 shadow-2xl relative overflow-hidden my-8"
+        className="bg-white max-w-2xl w-full rounded-3xl border-4 border-blue-800 shadow-2xl relative overflow-hidden my-8"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-6 border-b-2 border-black flex items-center justify-between bg-[#fed828]">
+        <div className="p-6 border-b-2 border-blue-900 flex items-center justify-between bg-[#fed828]">
           <div className="flex items-center space-x-2">
             <span className="text-xl">👟</span>
             <h3 className="text-xl font-black text-black font-display">
@@ -107,7 +107,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="text-black hover:text-red-600 p-2 rounded-lg hover:bg-yellow-200 transition-colors font-black"
+            className="text-black hover:text-red-600 p-2 rounded-lg hover:bg-amber-300 transition-colors font-black cursor-pointer"
             aria-label="Close checkout"
           >
             <X className="w-5 h-5" />
@@ -118,7 +118,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         {submittedOrder ? (
           /* Confirmation Receipt View */
           <div className="p-6 sm:p-8 space-y-6 text-center bg-white">
-            <div className="w-16 h-16 rounded-full bg-emerald-100 border-2 border-emerald-600 text-emerald-700 mx-auto flex items-center justify-center shadow-lg">
+            <div className="w-16 h-16 rounded-full bg-blue-100 border-2 border-blue-700 text-red-600 mx-auto flex items-center justify-center shadow-lg">
               <CheckCircle className="w-10 h-10" />
             </div>
 
@@ -137,20 +137,20 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             </div>
 
             {/* Receipt Summary Box */}
-            <div className="bg-yellow-50 rounded-2xl p-4 sm:p-5 border-2 border-black text-left space-y-3 font-mono text-xs font-black">
-              <div className="flex justify-between pb-2 border-b border-gray-300 text-black">
+            <div className="bg-amber-50 rounded-2xl p-4 sm:p-5 border-2 border-blue-800 text-left space-y-3 font-mono text-xs font-black">
+              <div className="flex justify-between pb-2 border-b border-blue-900/20 text-black">
                 <span>Estimated Delivery</span>
-                <span className="text-emerald-700 font-bold">
+                <span className="text-red-600 font-bold">
                   {submittedOrder.country.toLowerCase().includes('pakistan') ? '2-4 Days (Express Courier)' : '5-7 Days (DHL Express)'}
                 </span>
               </div>
-              <div className="flex justify-between pb-2 border-b border-gray-300 text-black">
+              <div className="flex justify-between pb-2 border-b border-blue-900/20 text-black">
                 <span>Destination</span>
                 <span className="text-black truncate max-w-xs">
                   {submittedOrder.address}, {submittedOrder.city}, {submittedOrder.country}
                 </span>
               </div>
-              <div className="flex justify-between pb-2 border-b border-gray-300 text-black">
+              <div className="flex justify-between pb-2 border-b border-blue-900/20 text-black">
                 <span>Payment Mode</span>
                 <span className="text-red-600 uppercase font-black">
                   {submittedOrder.paymentMethod}
@@ -168,7 +168,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
             <button
               onClick={onClose}
-              className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm rounded-xl shadow-xl border-2 border-emerald-800 transition-all"
+              className="w-full py-3.5 bg-blue-700 hover:bg-blue-800 text-white font-black text-sm rounded-xl shadow-xl border-2 border-amber-400 transition-all cursor-pointer"
             >
               Continue Shopping Shoes
             </button>
@@ -178,7 +178,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           <form onSubmit={handleSubmit} className="p-6 sm:p-7 space-y-6 bg-white">
             
             {/* Quick Order Summary Snippet */}
-            <div className="bg-yellow-50 p-4 rounded-2xl border-2 border-black flex justify-between items-center text-xs">
+            <div className="bg-amber-50 p-4 rounded-2xl border-2 border-blue-800 flex justify-between items-center text-xs">
               <div>
                 <span className="text-black block font-mono font-black">Bag Items ({cart.length})</span>
                 <span className="text-black font-bold">{cart.map((c) => c.product.name).slice(0, 2).join(', ')}{cart.length > 2 ? ` + ${cart.length - 2} more` : ''}</span>
@@ -194,7 +194,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             {/* Shipping Details */}
             <div className="space-y-4">
               <h4 className="text-sm font-black text-black font-mono uppercase tracking-wider flex items-center gap-2">
-                <Truck className="w-4 h-4 text-emerald-700" />
+                <Truck className="w-4 h-4 text-red-600" />
                 <span>1. Shipping & Contact Information</span>
               </h4>
 
@@ -207,7 +207,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Tariq Mehmood"
-                    className="w-full bg-yellow-50 text-black font-bold p-2.5 rounded-xl border-2 border-black focus:border-red-600 outline-none placeholder:text-gray-500"
+                    className="w-full bg-amber-50 text-black font-bold p-2.5 rounded-xl border-2 border-blue-800/40 focus:border-blue-700 outline-none placeholder:text-black/50"
                   />
                 </div>
                 <div>
@@ -218,7 +218,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="e.g. +92 300 1234567"
-                    className="w-full bg-yellow-50 text-black font-bold p-2.5 rounded-xl border-2 border-black focus:border-red-600 outline-none placeholder:text-gray-500"
+                    className="w-full bg-amber-50 text-black font-bold p-2.5 rounded-xl border-2 border-blue-800/40 focus:border-blue-700 outline-none placeholder:text-black/50"
                   />
                 </div>
               </div>
@@ -230,7 +230,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="e.g. customer@example.com"
-                  className="w-full bg-yellow-50 text-black font-bold p-2.5 rounded-xl border-2 border-black focus:border-red-600 outline-none placeholder:text-gray-500"
+                  className="w-full bg-amber-50 text-black font-bold p-2.5 rounded-xl border-2 border-blue-800/40 focus:border-blue-700 outline-none placeholder:text-black/50"
                 />
               </div>
 
@@ -242,7 +242,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="e.g. House 14, Street 5, Phase 4 DHA"
-                  className="w-full bg-yellow-50 text-black font-bold p-2.5 rounded-xl border-2 border-black focus:border-red-600 outline-none placeholder:text-gray-500"
+                  className="w-full bg-amber-50 text-black font-bold p-2.5 rounded-xl border-2 border-blue-800/40 focus:border-blue-700 outline-none placeholder:text-black/50"
                 />
               </div>
 
@@ -255,7 +255,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     placeholder="e.g. Lahore / Karachi / Islamabad"
-                    className="w-full bg-yellow-50 text-black font-bold p-2.5 rounded-xl border-2 border-black focus:border-red-600 outline-none placeholder:text-gray-500"
+                    className="w-full bg-amber-50 text-black font-bold p-2.5 rounded-xl border-2 border-blue-800/40 focus:border-blue-700 outline-none placeholder:text-black/50"
                   />
                 </div>
                 <div>
@@ -266,7 +266,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     value={country}
                     onChange={(e) => setCountry(e.target.value)}
                     placeholder="e.g. Pakistan or USA"
-                    className="w-full bg-yellow-50 text-black font-bold p-2.5 rounded-xl border-2 border-black focus:border-red-600 outline-none placeholder:text-gray-500"
+                    className="w-full bg-amber-50 text-black font-bold p-2.5 rounded-xl border-2 border-blue-800/40 focus:border-blue-700 outline-none placeholder:text-black/50"
                   />
                 </div>
               </div>
@@ -283,10 +283,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setPaymentMethod('cod')}
-                  className={`p-3 rounded-xl border-2 text-center font-black transition-all ${
+                  className={`p-3 rounded-xl border-2 text-center font-black transition-all cursor-pointer ${
                     paymentMethod === 'cod'
-                      ? 'border-black bg-emerald-600 text-white shadow'
-                      : 'border-black bg-yellow-50 text-black hover:bg-yellow-100'
+                      ? 'border-amber-400 bg-blue-700 text-white shadow'
+                      : 'border-blue-800/40 bg-amber-50 text-black hover:bg-amber-100'
                   }`}
                 >
                   <Banknote className="w-4 h-4 mx-auto mb-1" />
@@ -296,10 +296,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setPaymentMethod('card')}
-                  className={`p-3 rounded-xl border-2 text-center font-black transition-all ${
+                  className={`p-3 rounded-xl border-2 text-center font-black transition-all cursor-pointer ${
                     paymentMethod === 'card'
-                      ? 'border-black bg-emerald-600 text-white shadow'
-                      : 'border-black bg-yellow-50 text-black hover:bg-yellow-100'
+                      ? 'border-amber-400 bg-blue-700 text-white shadow'
+                      : 'border-blue-800/40 bg-amber-50 text-black hover:bg-amber-100'
                   }`}
                 >
                   <CreditCard className="w-4 h-4 mx-auto mb-1" />
@@ -309,10 +309,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setPaymentMethod('easypaisa')}
-                  className={`p-3 rounded-xl border-2 text-center font-black transition-all ${
+                  className={`p-3 rounded-xl border-2 text-center font-black transition-all cursor-pointer ${
                     paymentMethod === 'easypaisa'
-                      ? 'border-black bg-emerald-600 text-white shadow'
-                      : 'border-black bg-yellow-50 text-black hover:bg-yellow-100'
+                      ? 'border-amber-400 bg-blue-700 text-white shadow'
+                      : 'border-blue-800/40 bg-amber-50 text-black hover:bg-amber-100'
                   }`}
                 >
                   <span className="block font-black text-sm">EP</span>
@@ -322,10 +322,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setPaymentMethod('jazzcash')}
-                  className={`p-3 rounded-xl border-2 text-center font-black transition-all ${
+                  className={`p-3 rounded-xl border-2 text-center font-black transition-all cursor-pointer ${
                     paymentMethod === 'jazzcash'
-                      ? 'border-black bg-emerald-600 text-white shadow'
-                      : 'border-black bg-yellow-50 text-black hover:bg-yellow-100'
+                      ? 'border-amber-400 bg-blue-700 text-white shadow'
+                      : 'border-blue-800/40 bg-amber-50 text-black hover:bg-amber-100'
                   }`}
                 >
                   <span className="block font-black text-sm">JC</span>
@@ -334,14 +334,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               </div>
 
               {paymentMethod === 'cod' && (
-                <p className="text-[11px] font-bold text-black bg-yellow-100 p-2.5 rounded-xl border border-black">
+                <p className="text-[11px] font-bold text-black bg-amber-100 p-2.5 rounded-xl border border-blue-800/40">
                   💡 <strong>Cash on Delivery (COD)</strong>: Pay in cash directly to the courier rider upon delivery at your doorstep anywhere in Pakistan.
                 </p>
               )}
             </div>
 
             {/* Buyer Protection Trust Line */}
-            <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-black text-neutral-700 bg-neutral-50 py-2.5 px-3 rounded-xl border border-neutral-200">
+            <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-black text-black/80 bg-blue-50 py-2.5 px-3 rounded-xl border border-blue-800/30">
               <span>256-Bit Encrypted</span>
               <span>·</span>
               <span>Open-Parcel Inspection Allowed</span>
@@ -349,10 +349,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <span>7-Day Free Size Exchange</span>
             </div>
 
-            {/* Submit Action Button in Bold Green */}
+            {/* Submit Action Button in Blue & Gold */}
             <button
               type="submit"
-              className="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm rounded-xl shadow-xl border-2 border-emerald-900 transition-all flex items-center justify-center space-x-2 cursor-pointer"
+              className="w-full py-4 bg-blue-700 hover:bg-blue-800 text-white font-black text-sm rounded-xl shadow-xl border-2 border-amber-400 transition-all flex items-center justify-center space-x-2 cursor-pointer"
             >
               <ShieldCheck className="w-5 h-5" />
               <span>Confirm Footwear Order · {formatCurrency(totalUSD, currency)}</span>

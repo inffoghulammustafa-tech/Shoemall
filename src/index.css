@@ -25,25 +25,25 @@
   }
 }
 
-/* Custom Scrollbar in Red & Green on Yellow */
+/* Custom Scrollbar in Blue & Golden */
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #facc15;
+  background: #fde047;
 }
 ::-webkit-scrollbar-thumb {
-  background: #dc2626;
+  background: #1d4ed8;
   border-radius: 5px;
   border: 2px solid #fed828;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #16a34a;
+  background: #1e3a8a;
 }
 
-/* Nike Footwear Realistic Background - High-Definition Nike Shoes layered over Yellow */
+/* Global Golden & Blue Store Canvas */
 .nike-bg-theme {
-  background-color: #ffffff;
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 40%, #eff6ff 100%);
   position: relative;
 }
 
@@ -58,30 +58,30 @@
 
 .realistic-shoe-card:hover .shoe-real-image {
   transform: scale(1.1) translateY(-6px);
-  filter: drop-shadow(0 28px 36px rgba(0, 0, 0, 0.38));
+  filter: drop-shadow(0 28px 36px rgba(30, 58, 138, 0.38));
 }
 
-/* Yellow and Red Gradient Boxes */
+/* Golden and Blue Gradient Boxes */
 .box-yellow-red-gradient {
-  background: linear-gradient(135deg, #facc15 0%, #f59e0b 50%, #dc2626 100%);
-  border: 2px solid #000000;
-  box-shadow: 0 10px 25px rgba(220, 38, 38, 0.25);
+  background: linear-gradient(135deg, #facc15 0%, #f59e0b 45%, #1d4ed8 100%);
+  border: 2px solid #1e3a8a;
+  box-shadow: 0 10px 25px rgba(29, 78, 216, 0.25);
 }
 
-/* Golden and Red Buttons */
+/* Golden and Blue Primary Action Buttons */
 .btn-golden-red {
-  background: linear-gradient(135deg, #fbbf24 0%, #d97706 50%, #dc2626 100%);
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #d97706 100%);
   color: #ffffff;
   font-weight: 900;
-  border: 2px solid #000000;
-  box-shadow: 0 8px 20px rgba(217, 119, 6, 0.35);
+  border: 2px solid #fbbf24;
+  box-shadow: 0 8px 20px rgba(30, 58, 138, 0.32);
   transition: all 0.2s ease;
 }
 
 .btn-golden-red:hover {
-  background: linear-gradient(135deg, #f59e0b 0%, #b45309 50%, #b91c1c 100%);
+  background: linear-gradient(135deg, #172554 0%, #1e40af 55%, #b45309 100%);
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(220, 38, 38, 0.45);
+  box-shadow: 0 12px 28px rgba(29, 78, 216, 0.45);
 }
 
 
@@ -496,7 +496,7 @@
 .service-half-circle-box {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1.5px solid rgba(30, 58, 138, 0.16);
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -507,8 +507,8 @@
 }
 
 .service-half-circle-box:hover {
-  box-shadow: 0 22px 45px rgba(217, 119, 6, 0.2),
-    0 8px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 22px 45px rgba(217, 119, 6, 0.25),
+    0 8px 20px rgba(29, 78, 216, 0.16);
 }
 
 /* Small Golden Half-Circle hugging the box edge */
@@ -541,11 +541,11 @@
   animation: goldenHalfCircleOrbit 3.4s linear infinite;
 }
 
-/* 2. About & Contact Pages: 2 Lines Circling Around Box on Hover */
+/* 2. About & Contact Pages: 2 Lines (Golden & Blue) Circling Around Box on Hover */
 .box-hover-dual-lines {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1.5px solid rgba(30, 58, 138, 0.16);
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.3s ease;
@@ -561,12 +561,12 @@
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    var(--line-a, #dc2626) 14deg,
+    var(--line-a, #1d4ed8) 14deg,
     var(--line-a-tip, #fbbf24) 56deg,
     transparent 74deg,
     transparent 180deg,
-    var(--line-b, #16a34a) 194deg,
-    var(--line-b-tip, #fbbf24) 236deg,
+    var(--line-b, #f59e0b) 194deg,
+    var(--line-b-tip, #2563eb) 236deg,
     transparent 254deg,
     transparent 360deg
   );
@@ -594,8 +594,8 @@
 
 .box-hover-dual-lines:hover {
   border-color: transparent;
-  box-shadow: 0 20px 44px rgba(220, 38, 38, 0.16),
-    0 8px 22px rgba(22, 163, 74, 0.14);
+  box-shadow: 0 20px 44px rgba(29, 78, 216, 0.2),
+    0 8px 22px rgba(245, 158, 11, 0.22);
 }
 
 .box-hover-dual-lines:hover::before {
@@ -604,11 +604,11 @@
 }
 
 .box-hover-dual-lines-red {
-  --card-bg: #dc2626;
-  --line-a: #fef08a;
+  --card-bg: #1e3a8a;
+  --line-a: #fde047;
   --line-a-tip: #ffffff;
-  --line-b: #ffffff;
-  --line-b-tip: #facc15;
+  --line-b: #fbbf24;
+  --line-b-tip: #60a5fa;
 }
 
 @media (prefers-reduced-motion: reduce) {
